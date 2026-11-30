@@ -31,3 +31,8 @@ Todo número publicado lleva intervalo de confianza 95 % (Wilson): `Resultado.in
 ## D07 — 2026-11-29 — claude
 El entorno Python vive fuera del proyecto (la carpeta se sincroniza con Google Drive):
 `%USERPROFILE%\.venvs\laboratorio-cuantico`. Todo se corre con `.\lab.ps1`, que lo crea si falta.
+
+## D08 — 2026-11-29 — claude
+A pedido de I.J.R., el mail no aparece en el repo público: `user.email` local = dirección noreply
+de GitHub (262198894+nachube@users.noreply.github.com). Se reescribieron los 3 primeros commits
+y se hizo un único force-push autorizado. La regla "nunca push --force" sigue vigente.
