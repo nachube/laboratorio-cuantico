@@ -1,0 +1,9 @@
+session,circuit,wait_before_final_X_us,q2_read_1_without_final_X,q2_read_1_with_final_X,S,S_ci95_halfwidth,both_ancillas_fail_given_q2_read_0,both_ancillas_fail_given_q2_read_1
+A,parity round,0.0,0.8062,0.2920,+0.0981,0.0185,0.0241,0.3629
+A,parity round (repeat),0.0,0.8240,0.2920,+0.1160,0.0182,0.0241,0.3629
+A,no CZ (control),0.0,0.8945,0.0603,-0.0452,0.0152,,
+B,parity round,0.0,0.8318,0.3108,+0.1426,0.0182,0.0191,0.3802
+B,parity round,1.0,0.7927,0.3274,+0.1201,0.0190,0.0356,0.3855
+B,parity round,5.0,0.6960,0.4263,+0.1223,0.0207,0.1736,0.3700
+B,no CZ (control),0.0,0.8210,0.1609,-0.0181,0.0163,,
+B,no CZ (control),5.0,0.6533,0.3372,-0.0095,0.0205,,
