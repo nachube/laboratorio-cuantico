@@ -19,7 +19,7 @@
 > **Update (2026-11-30).** The conjecture at the end of section 3 (a conditional-phase error
 > adding up over both excited neighbours) has been withdrawn: a follow-up traced the effect to a
 > single data qubit, q2. See `../2026-11-30-tuna17-q2-error-de-paridad/`. The measured numbers of
-> this note are unchanged. The copy archived under DOI 10.5281/zenodo.24691312 predates this box.
+> this note are unchanged. The archive first deposited under DOI 10.5281/zenodo.24691312 was withdrawn on 2026-11-30 because of a personal-data issue unrelated to the scientific content; this note is included in the archive of DOI 10.5281/zenodo.24697555.
 
 ## Resumen
 Corrimos un código de repetición (corrección de errores de inversión de bit) de distancia 3 y 5

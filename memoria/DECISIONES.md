@@ -81,3 +81,5 @@ Consecuencias para los agentes:
 - lo que NO se pudo limpiar desde acá: el archivo ya depositado en Zenodo (DOI
   10.5281/zenodo.24691312) es una copia del repo de ese momento y es inmutable; el usuario de
   GitHub sigue en la URL; GitHub puede conservar un tiempo los commits viejos sin referencia.
+
+Agregado a D13 (2026-11-30, 18:50): por orden del operador se ELIMINÓ el registro de Zenodo 10.5281/zenodo.24691312 (motivo: datos personales; queda una lápida sin datos del operador). La primera nota sigue disponible en el archivo del DOI 10.5281/zenodo.24697555. Se envió un ticket a GitHub Support para purgar los commits viejos sin referencia; el operador decidió dejar el repo público mientras tanto.

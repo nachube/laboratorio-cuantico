@@ -16,6 +16,10 @@
 > and scripts included here. Anthropic is not involved in this project and does not endorse it.
 > Corrections are welcome as issues at https://github.com/nachube/laboratorio-cuantico.
 
+> **Note added after publication (2026-11-30).** The Zenodo archive of the earlier note (DOI 10.5281/zenodo.24691312) was
+> withdrawn because of a personal-data issue unrelated to its scientific content. The earlier note is
+> unchanged and is included in this archive, in `../2026-11-30-tuna17-codigo-repeticion/`.
+
 ## Resumen
 En la nota anterior (DOI 10.5281/zenodo.24691312) vimos que, en Tuna-17, la medición de paridad
 falla mucho más cuando los qubits de datos vecinos están en |1⟩, y conjeturamos un error de fase
