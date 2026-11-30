@@ -15,4 +15,5 @@
 - Entorno Python movido fuera de Google Drive (`%USERPROFILE%\.venvs\laboratorio-cuantico`),
   se usa con `.\lab.ps1`. Git inicializado (rama main). GitHub CLI instalado con winget.
 - Borré el `.env` de IBM (estaba vacío; IBM prohibido, ver D04).
-- Pendiente de I.J.R.: login de GitHub (`gh auth login`) y activar el repo en Zenodo.
+- GitHub conectado (usuario nachube). Repo público: https://github.com/nachube/laboratorio-cuantico
+- Pendiente de I.J.R.: activar el repo en Zenodo (https://zenodo.org/account/settings/github/).
