@@ -216,3 +216,13 @@ crudos el último carácter es b[0]; el compilador puede mover compuertas lo má
   movía Λ). La extrapolación a d≈90–230 es indicativa (asume Λ constante).
 - Tests: tests/test_correlado.py (19/19 en total).
 - Deltakit #435: sin respuesta todavía (2026-11-30 13:15).
+
+## 2026-11-30 (13:35) — T08 CERRADA: simulaciones en paralelo con sinter
+- qlab/paralelo.py → medir_en_paralelo(tareas) usa todos los núcleos menos 2 (la PC tiene 32).
+  Requiere el bloque `if __name__ == "__main__":` en el script (Windows arranca procesos nuevos).
+- Velocidad (experimentos/t08_velocidad.py, d7 y d9, 12 puntos, 500 errores c/u, 2,2 M shots):
+  secuencial 35 s → paralelo 11 s (3,3×). Con cargas más grandes la ganancia crece (el arranque
+  de procesos en Windows cuesta unos segundos fijos).
+- experimentos/umbral.py migrado: ahora 4 distancias (hasta d=9) × 12 valores de p, 500 errores
+  por punto, en 44 s. El cruce de curvas sigue en ~1,0–1,1 %.
+- Tests: tests/test_paralelo.py (paralelo coincide con secuencial). 20/20.

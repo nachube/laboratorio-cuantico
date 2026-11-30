@@ -16,19 +16,23 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from qlab.chip import Chip
-from qlab.nivel3_qec import medir_error_logico
+from qlab.nivel3_qec import construir_circuito
+from qlab.paralelo import medir_en_paralelo
 
-DISTANCIAS = [3, 5, 7]
-PS = np.geomspace(0.002, 0.015, 8)
+# T08: con sinter (todos los núcleos) el barrido es más fino y llega a d=9
+DISTANCIAS = [3, 5, 7, 9]
+PS = np.geomspace(0.002, 0.015, 12)
 SALIDA = Path("resultados")
 
 
 def main():
     SALIDA.mkdir(exist_ok=True)
+    tareas = [(f"{d}|{p}", construir_circuito(Chip.uniforme(p), d), d) for d in DISTANCIAS for p in PS]
+    res = medir_en_paralelo(tareas, max_errores=500, max_shots=2_000_000)
     filas = []
     for d in DISTANCIAS:
         for p in PS:
-            r = medir_error_logico(Chip.uniforme(p), d, min_errores=200, max_shots=200_000)
+            r = res[f"{d}|{p}"]
             filas.append((d, p, r.shots, r.errores, r.p_ronda))
             print(f"d={d} p={p:.4f}  errores={r.errores}/{r.shots}  p_L/ronda={r.p_ronda:.2e}")
 
