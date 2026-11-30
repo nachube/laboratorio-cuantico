@@ -44,3 +44,29 @@
   (2) cuánto aportan a ε7 y a Λ (rehacer el ajuste excluyendo shots con episodio);
   (3) d3 y d5; (4) novedad: revisar el suplemento del paper de Google antes de afirmar nada.
 - Ojo técnico: pasar código con acentos por stdin de PowerShell los rompe ("?"): usar write_file.
+
+## 2026-11-30 (madrugada) — T09 paso 4: episodios (experimentos/willow_episodios.py)
+- RESULTADO NEGATIVO (importante): los "episodios" NO explican el error lógico. Sacando los shots
+  con episodio (0,04–1,4 % de los shots), ε cambia −0,1 % ± 1,6 % en d7, +0,1 % ± 0,9 % en d5;
+  Λ5/7 pasa de 2,059 ± 0,026 a 2,054 ± 0,028. (Libra, rondas >= 90. Ojo: con ese rango el ajuste
+  de d3 es poco fiable — F muy chica — y da Λ3/5=1,74; con todas las rondas da 2,04.)
+- Qué SON los episodios: (a) siempre los mismos lugares físicos del chip, en códigos distintos:
+  estabilizadores (8,4),(8,6),(9,5) [rodean al qubit de datos (8,5)] y (10,8),(11,9); top-3
+  estabilizadores = 55–98 % de los episodios de cada parche; (b) intermitentes en el tiempo:
+  aparecen en algunas tandas de 5.000 shots y en otras no (p. ej. d7 X r=250:
+  [1,2,1,0,1,95,130,581,94,1]), y las tandas malas cambian de un dataset a otro; (c) el
+  estabilizador ya está mal desde la primera ronda del shot (26 % de detección al inicio y al
+  final, vs 7,9 % normal). Compatible con el "TLS transitorio" que Google menciona al pasar
+  (Sec. III) — qubits puntuales que se degradan por ratos. No es fuga que empieza en el shot.
+- LO UNIVERSAL (willow_memoria en las 28 instancias de r=250): la correlación del mismo
+  estabilizador a lag 2 es ~3,0e-3 (d3), 3,3e-3 (d5), 3,9e-3 (d7), cae a ~1,2e-3 en lag 10 y a
+  ~3e-4 en lag 50; en d3 llega a 0 en lag 200. Control SI1000 = 0. O sea: hay una componente
+  que decae en ~10–20 ciclos presente en TODOS los parches. Ésa es la candidata a fuga /
+  ruido lento, y todavía no medimos cuánto pesa en ε.
+- Trabajo previo (suplemento de Google, arXiv 2408.13687): NO publican correlaciones a lag >= 2
+  para los datos de 105 qubits; su presupuesto de error sobreestima Λ en ~20 % ("la mayoría
+  pero no todos los efectos"); las ráfagas sólo las analizan en el código de repetición.
+- PRÓXIMO (paso 5): medir el peso de la componente de 10–20 ciclos en ε. Idea: agregar al
+  simulador un proceso tipo fuga (estado oculto por qubit con vida media τ que vuelve aleatorios
+  a sus estabilizadores), ajustar amplitud y τ a la curva de correlación medida, y ver cuánto
+  baja Λ con el mismo decodificador. Diseño = tarea para Fable.
