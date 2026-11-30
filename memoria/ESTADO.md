@@ -11,7 +11,9 @@ Objetivo: laboratorio virtual para emular chips cuánticos y responder preguntas
 | T03 | Experimento de umbral (barrido p × d) | claude | hecho | `experimentos/umbral.py` |
 | T04 | Comparar chips: qubits físicos por qubit lógico | claude | hecho | `experimentos/comparar_chips.py` |
 | T05 | Nivel 2: circuitos con ruido realista (Qiskit Aer) | claude | hecho | `qlab/nivel2_aer.py`; validado contra Stim; `experimentos/t05_tuna17_nivel2.py` compara con Tuna-17 real |
-| T06 | Nivel 1: física de pulsos 1–2 qubits (QuTiP) | claude | hecho | `qlab/nivel1_pulsos.py` (1 qubit, 3 niveles, DRAG calibrado); `experimentos/t06_duracion_pulso.py`. Falta: 2 qubits (CZ) y crosstalk |
+| T06 | Nivel 1: física de pulsos 1–2 qubits (QuTiP) | claude | hecho | `qlab/nivel1_pulsos.py` (1 qubit, 3 niveles, DRAG calibrado); `experimentos/t06_duracion_pulso.py` |
+| T15 | Nivel 1 de 2 qubits: CZ por flujo + crosstalk ZZ (QuTiP) | claude | hecho | `qlab/nivel1_cz.py`, `experimentos/t15_cz_zz.py`: CZ ≈ 36–54 ns, error 2,5e-3 (tipo Tuna-17) / 6e-4 (actual_2026); ZZ 0,47–0,50 MHz explicaría el exceso de paridad de Tuna-17 (hipótesis) |
+| T16 | Ajustar el modelo de Tuna-17 a los datos reales (error_2q, T1, error dependiente del estado) y poner a prueba hipótesis: ZZ estático vs. fase condicional de la CZ vs. otras | — | libre | **Para Fable** (razonamiento fino). Herramientas: nivel2_aer, nivel1_cz, datos de la nota; bitácora claude 2026-11-30 |
 | T07 | Ruido con crosstalk / errores correlacionados en nivel 3 | claude | hecho | qlab/nivel3_correlado.py: crosstalk 0,1 % duplica qubits/lógico, 0,3 % ×7; episodios TLS ~sin efecto |
 | T08 | Paralelizar barridos con `sinter` | claude | hecho | qlab/paralelo.py (sinter, 30 núcleos); umbral.py migrado (d hasta 9 en 44 s) |
 | T09 | Calibrar actual_2026 contra datos publicados de Willow (Λ≈2,1) — usar el dataset público de Google (memoria d=3/5/7, 420 configuraciones) en vez de hardware | claude | hecho | `chips/willow_2024.yaml` (ruido ×1,93 de actual_2026; ε d5/d7 ±8 %); análisis en bitácora |

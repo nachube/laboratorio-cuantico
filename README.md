@@ -17,7 +17,7 @@ Emula chips cuánticos para probar ideas sin hardware. Agentes: leer `AGENTS.md`
 ## Niveles
 | Nivel | Qué emula | Escala | Herramienta | Estado |
 |---|---|---|---|---|
-| 1 | Física de pulsos (transmón de 3 niveles, DRAG, T1/T2) | 1 qubit | QuTiP (`qlab/nivel1_pulsos.py`) | **listo** |
+| 1 | Física de pulsos (transmón de 3 niveles, DRAG, T1/T2; CZ por flujo y crosstalk ZZ) | 1–2 qubits | QuTiP (`qlab/nivel1_pulsos.py`, `qlab/nivel1_cz.py`) | **listo** |
 | 2 | Circuitos con ruido realista (T1 asimétrico) | ~15–25 qubits | Qiskit Aer (`qlab/nivel2_aer.py`) | **listo** |
 | 3 | Corrección de errores (surface code) | miles de qubits | Stim + PyMatching | **listo** |
 
