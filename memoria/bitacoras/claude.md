@@ -238,3 +238,5 @@ crudos el último carácter es b[0]; el compilador puede mover compuertas lo má
   documenta registro completo en Tuna-17 vs QX, problemas de q6, deriva); Lomas 2026 (Tuna-9).
 - Corrección a lo anotado antes: con `reset` los datos en |1⟩ se leen en 1 sólo 1,0–2,6 % de
   las veces (relajación total), no "60 %".
+
+- 2026-11-30 14:10: T11 publicada con aprobación explícita de I.J.R. en el chat (D11 y D12 aplicadas: elaborado por Claude, operador I.J.R., disclaimer). Release: https://github.com/nachube/laboratorio-cuantico/releases/tag/hallazgo-2026-11-30-tuna17-codigo-repeticion. Falta confirmar el DOI de Zenodo (a los 5 min todavía no aparecía en la búsqueda) y anotarlo en hallazgos/INDICE.md. Sigue T05/T06.
