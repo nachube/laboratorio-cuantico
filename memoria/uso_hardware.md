@@ -37,3 +37,27 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 12:34 | claude | tuna-17 | 2048 | 1774750 | `circuitos/t13/calC_w250.cq` (T13 prueba de espera tras medir) |
 | 2026-11-30 12:36 | claude | tuna-17 | 4096 | 1774752 | `circuitos/t13/rep_d3_r4_l0_w250.cq` (T13 prueba de espera tras medir) |
 | 2026-11-30 12:38 | claude | tuna-17 | 4096 | 1774754 | `circuitos/t13/rep_d3_r4_l1_w250.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 14:53 | claude | tuna-17 | 2048 | 1774842 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/cal_anc1.cq` (T16 origen del error de paridad) |
+| 2026-11-30 14:55 | claude | tuna-17 | 4096 | 1774844 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_000.cq` (T16 origen del error de paridad) |
+| 2026-11-30 14:57 | claude | tuna-17 | 4096 | 1774846 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_001.cq` (T16 origen del error de paridad) |
+| 2026-11-30 14:59 | claude | tuna-17 | 4096 | 1774848 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_010.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:15 | claude | tuna-17 | 4096 | 1774851 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_011.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:18 | claude | tuna-17 | 4096 | 1774854 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_100.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:20 | claude | tuna-17 | 4096 | 1774856 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_101.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:22 | claude | tuna-17 | 4096 | 1774858 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_110.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:23 | claude | tuna-17 | 4096 | 1774860 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_111.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:27 | claude | tuna-17 | 2048 | 1774862 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_000_w7.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:29 | claude | tuna-17 | 2048 | 1774864 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_010_w7.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:32 | claude | tuna-17 | 2048 | 1774866 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_101_w7.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:34 | claude | tuna-17 | 2048 | 1774868 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_111_w7.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:36 | claude | tuna-17 | 2048 | 1774870 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_000_w50.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:38 | claude | tuna-17 | 2048 | 1774872 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_010_w50.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:41 | claude | tuna-17 | 2048 | 1774874 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_101_w50.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:43 | claude | tuna-17 | 2048 | 1774876 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_111_w50.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:45 | claude | tuna-17 | 2048 | 1774878 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_000_w150.cq` (T16 origen del error de paridad) |
+| 2026-11-30 15:59 | claude | tuna-17 | 2048 | 1774882 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_010_w150.cq` (T16 origen del error de paridad) |
+| 2026-11-30 16:03 | claude | tuna-17 | 2048 | 1774885 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_101_w150.cq` (T16 origen del error de paridad) |
+| 2026-11-30 16:06 | claude | tuna-17 | 2048 | 1774888 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/ramsey_111_w150.cq` (T16 origen del error de paridad) |
+| 2026-11-30 16:12 | claude | tuna-17 | 4096 | 1774891 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/fuga_cz.cq` (T16 origen del error de paridad) |
+| 2026-11-30 16:14 | claude | tuna-17 | 4096 | 1774893 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/fuga_control.cq` (T16 origen del error de paridad) |
+| 2026-11-30 16:17 | claude | tuna-17 | 4096 | 1774895 | `C:/Users/usuario/Documents/Claude/Projects/Proyectos Personales/laboratorio-cuantico/circuitos/t16/tabla_010_bis.cq` (T16 origen del error de paridad) |
