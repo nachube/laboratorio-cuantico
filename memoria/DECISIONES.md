@@ -43,3 +43,9 @@ aceptadas con su OK. Gratis para uso no comercial/científico; sin tarjeta. Acce
 `herramientas/qi_run.py` (emulador por defecto, `--hardware` explícito, tope 4096 shots, registro).
 Prueba de conexión en Tuna-17 (job 1774114), estado de Bell 1024 shots: 00=505, 11=481, 01=22,
 10=16 → 96,3 % de resultados correctos (incluye errores de compuerta y de lectura).
+
+## D10 — 2026-11-30 — claude
+Regla de método: ningún procedimiento de ajuste/estimación se aplica a datos reales sin antes
+pasar un CONTROL sobre datos sintéticos de verdad conocida (mismo tamaño y tasa de ruido).
+Motivo: el ajuste de DEM de a pares (T09 paso 5a) dio una brecha "real vs modelo" que el
+control mostró sesgada en +24 % a +50 %; sin el control se habría reportado un resultado falso.

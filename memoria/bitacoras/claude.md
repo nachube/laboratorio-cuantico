@@ -70,3 +70,27 @@
   simulador un proceso tipo fuga (estado oculto por qubit con vida media τ que vuelve aleatorios
   a sus estabilizadores), ajustar amplitud y τ a la curva de correlación medida, y ver cuánto
   baja Λ con el mismo decodificador. Diseño = tarea para Fable.
+
+## 2026-11-30 (06:00) — T09 paso 5: peso lógico de la "memoria" y control del método
+- 5b (experimentos/willow_memoria_fallas.py, r=110, sin modelo físico): a igual cantidad de
+  detecciones, los shots con más repeticiones del mismo estabilizador a lag 2–20 NO fallan más
+  que lo esperable: d5 real +0,09 % ± 0,15 % (línea de base simulada +0,47 % ± 0,15 %);
+  d7 real +0,74 % ± 0,29 % (base +0,64 % ± 0,27 %). → La memoria temporal medida parece
+  BENIGNA para el experimento de memoria (cadenas "tipo tiempo", como errores de lectura).
+  Reserva: a r=110 la falla ya es 30–40 % (cerca de la saturación), poca sensibilidad.
+- 5a (experimentos/willow_ajuste_pauli.py): intento de medir la brecha contra "el mejor modelo
+  Pauli sin memoria" ajustando un DEM de a pares (p_ij) a los datos. DESCARTADO: el control
+  5c (experimentos/willow_control_metodo.py) muestra que el método está sesgado. Aplicado a
+  datos Pauli puros (SI1000 ×2,3), el modelo ajustado falla +24 % (d5) y +50 % (d7) MÁS que
+  los datos de los que salió. Causa probable: los errores de 4 detectores (Y, CZ) reparten su
+  correlación sobre aristas que no les corresponden. Los números de 5a NO se usan.
+  LECCIÓN: todo método de ajuste se prueba primero sobre datos sintéticos de verdad conocida.
+- Dato sin sesgo que sí queda: a igual tasa de detección (~7,3 %), SI1000 uniforme escalado
+  falla ~33 % menos que el chip en d7 r=10 con PyMatching (1186 vs 1768 fallas / 50.000).
+- NOVEDAD: NO. arXiv 2609.04557 (Sec. II-D) cita que Arms et al. ya encontraron en Willow
+  "correlated flips of adjacent detectors across many rounds and signatures consistent with
+  radiation events". Lo nuestro (correlación a lag>=2, episodios localizados) es REPRODUCCIÓN
+  independiente + un dato extra modesto (episodios sin impacto en ε/Λ). No amerita publicarse
+  como resultado nuevo; como mucho "reproducción" si a I.J.R. le interesa estrenar el circuito.
+- PENDIENTE del objetivo original de T09: dejar un chip calibrado (chips/willow_*.yaml) para
+  nuestro simulador de nivel 3. Es mecánico (escalar ruido hasta igualar detección y Λ).
