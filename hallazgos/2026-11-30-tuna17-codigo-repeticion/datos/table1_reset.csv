@@ -1,0 +1,7 @@
+circuit,data_qubit,estimate,ci95_low,ci95_high,n
+with_reset_on_ancillas,q1,0.0264,0.0219,0.0317,4096
+with_reset_on_ancillas,q2,0.0100,0.0074,0.0136,4096
+with_reset_on_ancillas,q3,0.0173,0.0138,0.0218,4096
+no_reset,q1,0.9421,0.9346,0.9489,4096
+no_reset,q2,0.8552,0.8441,0.8657,4096
+no_reset,q3,0.9390,0.9312,0.9459,4096

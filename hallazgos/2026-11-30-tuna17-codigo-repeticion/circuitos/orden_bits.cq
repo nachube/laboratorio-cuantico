@@ -1,0 +1,10 @@
+// Prueba del ORDEN de los bits en los datos crudos del chip (la prueba anterior era capicúa).
+// b[0] = 1 (X antes de medir), b[1] = 0, b[2] = 0.
+// Si el chip devuelve "001", el último carácter es b[0]; si devuelve "100", el primero.
+version 3.0
+qubit[3] q
+bit[3] b
+X q[0]
+b[0] = measure q[0]
+b[1] = measure q[1]
+b[2] = measure q[2]

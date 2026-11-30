@@ -1,0 +1,1 @@
+.\lab.ps1 hallazgos\2026-11-30-tuna17-codigo-repeticion\analisis.py
