@@ -79,10 +79,13 @@ def ajustar_dem(det: np.ndarray, ref: dict, bordes_solo_ref: bool = True) -> sti
     np.multiply.at(prod, J, 1 - 2 * p)
     pb = np.clip(0.5 - (1 - 2 * m) / (2 * prod), 0, 0.45)
 
-    lineas = [f"error({x:.8g}) D{i} D{j}" + (" L0" if ref[(i, j)] else "")
-              for i, j, x in zip(I, J, p) if x > 1e-7]
-    lineas += [f"error({x:.8g}) D{i}" + (" L0" if ref.get((i,), False) else "")
-               for i, x in enumerate(pb) if x > 1e-7 and (not bordes_solo_ref or (i,) in ref)]
+    # Piso de 1e-6 en todas las aristas del modelo de referencia: si una estimación da 0, el grafo
+    # podría quedar sin camino al borde y el decodificador no encontraría solución (pasó en T13).
+    PISO = 1e-6
+    lineas = [f"error({max(x, PISO):.8g}) D{i} D{j}" + (" L0" if ref[(i, j)] else "")
+              for i, j, x in zip(I, J, p)]
+    lineas += [f"error({max(x, PISO):.8g}) D{i}" + (" L0" if ref.get((i,), False) else "")
+               for i, x in enumerate(pb) if (i,) in ref or (not bordes_solo_ref and x > 1e-7)]
     lineas += [f"detector D{n - 1}", "logical_observable L0"]
     return stim.DetectorErrorModel("\n".join(lineas))
 

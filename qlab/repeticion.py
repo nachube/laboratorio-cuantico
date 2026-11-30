@@ -30,9 +30,14 @@ class Ruido:
     pm: float = 0.02       # lectura invertida
     pr: float = 0.005      # reset que deja el estado equivocado
     pidle: float = 0.005   # datos esperando mientras se miden y reinician las ancillas (por ronda)
+    # Relajación T1 (|1⟩ → |0⟩) de los datos por ronda. No es Pauli: sólo afecta a los qubits que
+    # están en |1⟩. En este código los datos están siempre en |0…0⟩ o |1…1⟩, así que se modela
+    # como X_ERROR sobre los datos únicamente en los experimentos con estado lógico |1⟩.
+    pT1: float = 0.0
 
-    def escalado(self, s: float) -> "Ruido":
-        return Ruido(*(min(v * s, 0.4) for v in (self.p1, self.p2, self.pm, self.pr, self.pidle)))
+    def escalado(self, s: float, pT1: float | None = None) -> "Ruido":
+        v = (min(x * s, 0.4) for x in (self.p1, self.p2, self.pm, self.pr, self.pidle))
+        return Ruido(*v, pT1=self.pT1 if pT1 is None else pT1)
 
 
 def n_bits(d: int, rondas: int) -> int:
@@ -74,6 +79,8 @@ def circuito_stim(d: int, rondas: int, logico: int, r: Ruido | None = None) -> s
         c.append("M", anc, r.pm if ruido else 0)
         if ruido:
             c.append("DEPOLARIZE1", datos, r.pidle)
+            if logico and r.pT1:
+                c.append("X_ERROR", datos, r.pT1)  # relajación: sólo si los datos están en |1⟩
         m = len(anc)
         for k in range(m):  # detector = m_t ⊕ m_{t-2}
             obj = [stim.target_rec(-m + k)] + ([stim.target_rec(-3 * m + k)] if t >= 2 else [])

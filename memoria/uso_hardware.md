@@ -11,3 +11,18 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 10:08 | claude | tuna-17 | 4096 | 1774646 | `circuitos/t13/d3_r2_l0.cq` (T13 código de repetición) |
 | 2026-11-30 10:10 | claude | tuna-17 | 128 | 1774647 | `circuitos/prueba_orden_bits.cq`  |
 | 2026-11-30 10:13 | claude | tuna-17 | 4096 | 1774650 | `circuitos/t13/d3_r1_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:25 | claude | tuna-17 | 4096 | 1774657 | `circuitos/t13/d3_r1_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:28 | claude | tuna-17 | 4096 | 1774659 | `circuitos/t13/d3_r2_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:30 | claude | tuna-17 | 4096 | 1774661 | `circuitos/t13/d3_r2_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:32 | claude | tuna-17 | 4096 | 1774663 | `circuitos/t13/d3_r4_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:33 | claude | tuna-17 | 4096 | 1774665 | `circuitos/t13/d3_r4_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:36 | claude | tuna-17 | 4096 | 1774667 | `circuitos/t13/d3_r8_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:39 | claude | tuna-17 | 4096 | 1774669 | `circuitos/t13/d3_r8_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:42 | claude | tuna-17 | 4096 | 1774675 | `circuitos/t13/d5_r1_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:45 | claude | tuna-17 | 4096 | 1774678 | `circuitos/t13/d5_r1_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:46 | claude | tuna-17 | 4096 | 1774680 | `circuitos/t13/d5_r2_l0.cq` (T13 código de repetición) |
+| 2026-11-30 10:49 | claude | tuna-17 | 4096 | 1774682 | `circuitos/t13/d5_r2_l1.cq` (T13 código de repetición) |
+| 2026-11-30 10:57 | claude | tuna-17 | 4096 | 1774686 | `circuitos/t13/d5_r4_l0.cq` (T13 código de repetición) |
+| 2026-11-30 11:00 | claude | tuna-17 | 4096 | 1774688 | `circuitos/t13/d5_r4_l1.cq` (T13 código de repetición) |
+| 2026-11-30 11:03 | claude | tuna-17 | 4096 | 1774694 | `circuitos/t13/d5_r8_l0.cq` (T13 código de repetición) |
+| 2026-11-30 11:07 | claude | tuna-17 | 4096 | 1774696 | `circuitos/t13/d5_r8_l1.cq` (T13 código de repetición) |

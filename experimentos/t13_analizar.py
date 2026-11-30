@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pymatching
 
+from experimentos.willow_ajuste_pauli import ajustar_dem, aristas_referencia
 from qlab.repeticion import CADENAS, Ruido, circuito_stim, crudo_a_mediciones, detecciones
 
 SHOTS_SIM = 40_000
@@ -61,24 +62,43 @@ def main():
         reales[(d, r, l)] = (m, det, obs)
 
     base, filas = Ruido(), []
+
+    def biseccion(f, objetivo, lo, hi, log=True):
+        """Busca x tal que f(x) = objetivo (f creciente)."""
+        for _ in range(14):
+            x = (lo * hi) ** 0.5 if log else (lo + hi) / 2
+            lo, hi = (x, hi) if f(x) < objetivo else (lo, x)
+        return (lo * hi) ** 0.5 if log else (lo + hi) / 2
+
     for d in sorted({k[0] for k in reales}):
         claves = [k for k in reales if k[0] == d]
-        objetivo = np.mean([reales[k][1].mean() for k in claves])
-        # calibración: bisección en log(s) para igualar la tasa media de detección
-        lo, hi = 0.05, 20.0
-        for _ in range(14):
-            s = (lo * hi) ** 0.5
-            sim = np.mean([simular(*k, base.escalado(s), 1)[0].mean() for k in claves])
-            lo, hi = (s, hi) if sim < objetivo else (lo, s)
-        s = (lo * hi) ** 0.5
-        print(f"d{d}: detección del chip {objetivo:.2%} → factor de ruido calibrado s = {s:.2f} "
-              f"({base.escalado(s)})")
+        c0 = [k for k in claves if k[2] == 0]
+        c1 = [k for k in claves if k[2] == 1]
+        obj0 = np.mean([reales[k][1].mean() for k in c0])
+        obj1 = np.mean([reales[k][1].mean() for k in c1])
+        # 1) ruido simétrico (Pauli) desde los experimentos con |0⟩, donde la relajación no actúa
+        s = biseccion(lambda x: np.mean([simular(*k, base.escalado(x), 1)[0].mean() for k in c0]),
+                      obj0, 0.05, 20.0)
+        # 2) relajación T1 por ronda desde los experimentos con |1⟩
+        pT1 = biseccion(lambda x: np.mean([simular(*k, base.escalado(s, x), 1)[0].mean() for k in c1]),
+                        obj1, 0.0, 0.3, log=False)
+        print(f"d{d}: detección del chip |0⟩ {obj0:.2%}, |1⟩ {obj1:.2%} → ruido simétrico × {s:.2f}, "
+              f"relajación T1 {pT1:.2%} por ronda y por qubit de datos")
+        s_modelo = (s, pT1)
         for k in sorted(claves):
             m, det, obs = reales[k]
             n = len(obs)
-            sdet, sobs, deco, sm = simular(*k, base.escalado(s), 7)
+            sdet, sobs, _, sm = simular(*k, base.escalado(*s_modelo), 7)
+            # Decodificador y "simulador" = el mejor modelo sin memoria de a pares ajustado a ESTE
+            # experimento (método validado con respuesta conocida en T14, D10): captura la
+            # asimetría |0⟩/|1⟩ porque se ajusta a cada configuración por separado.
+            ref = aristas_referencia(circuito_stim(*k, Ruido()).detector_error_model(decompose_errors=True))
+            dem = ajustar_dem(det, ref)
+            deco = pymatching.Matching.from_detector_error_model(dem)
+            fdet, fobs, _ = dem.compile_sampler(seed=11).sample(SHOTS_SIM)
             f_real = int((deco.decode_batch(det)[:, 0] != obs).sum())
-            f_sim = int((deco.decode_batch(sdet)[:, 0] != sobs).sum())
+            f_sim = int((deco.decode_batch(fdet)[:, 0] != fobs[:, 0]).sum())
+            sdet = fdet  # la detección del modelo ajustado (debe igualar la real)
             may_real, may_sim = int(mayoria(m, d, k[2]).sum()), int(mayoria(sm, d, k[2]).sum())
             filas.append({"d": d, "rondas": k[1], "logico": k[2], "shots": n,
                           "det_real": float(det.mean()), "det_sim": float(sdet.mean()),
@@ -94,24 +114,25 @@ def main():
         w = csv.DictWriter(fh, fieldnames=[k for k in filas[0] if k != "corr_real_ic"], extrasaction="ignore")
         w.writeheader(); w.writerows(filas)
 
-    # Gráfico: error lógico corregido vs rondas (promedio de |0⟩ y |1⟩), chip vs simulador
-    fig, ax = plt.subplots(figsize=(7.5, 5))
-    for d, color in ((3, "tab:blue"), (5, "tab:orange")):
-        g = defaultdict(list)
-        for f in filas:
-            if f["d"] == d:
-                g[f["rondas"]].append(f)
-        rs = sorted(g)
-        real = [np.mean([f["corr_real"] for f in g[r]]) for r in rs]
-        n = [sum(f["shots"] for f in g[r]) for r in rs]
-        err = [1.96 * (p * (1 - p) / k) ** 0.5 for p, k in zip(real, n)]
-        ax.errorbar(rs, real, yerr=err, fmt="o", color=color, capsize=3, label=f"Tuna-17 real, d={d}")
-        ax.plot(rs, [np.mean([f["corr_sim"] for f in g[r]]) for r in rs], "--", color=color,
-                label=f"simulador calibrado, d={d}")
-    ax.set_xlabel("rondas de corrección")
-    ax.set_ylabel("error lógico (corregido con PyMatching)")
-    ax.set_title("Código de repetición en Tuna-17 (QuTech) vs nuestro simulador")
-    ax.grid(alpha=0.3); ax.legend()
+    # Gráfico: error lógico corregido vs rondas, un panel por estado lógico, chip vs simulador
+    fig, ejes = plt.subplots(1, 2, figsize=(12, 4.8))
+    for eje, logico in zip(ejes, (0, 1)):
+        for d, color in ((3, "tab:blue"), (5, "tab:orange")):
+            fs = sorted((f for f in filas if f["d"] == d and f["logico"] == logico),
+                        key=lambda f: f["rondas"])
+            rs = [f["rondas"] for f in fs]
+            lo = [f["corr_real"] - f["corr_real_ic"][0] for f in fs]
+            hi = [f["corr_real_ic"][1] - f["corr_real"] for f in fs]
+            eje.errorbar(rs, [f["corr_real"] for f in fs], yerr=[lo, hi], fmt="o", color=color,
+                         capsize=3, label=f"Tuna-17 real, d={d}")
+            eje.plot(rs, [f["corr_sim"] for f in fs], "--", color=color, label=f"simulador calibrado, d={d}")
+        eje.set_title(f"estado lógico |{logico}⟩" + ("  (la relajación T1 no lo afecta)" if logico == 0
+                                                     else "  (la relajación T1 lo degrada)"))
+        eje.set_xlabel("rondas de corrección")
+        eje.grid(alpha=0.3)
+        eje.legend()
+    ejes[0].set_ylabel("error lógico (corregido con PyMatching)")
+    fig.suptitle("Código de repetición en Tuna-17 (QuTech) vs nuestro simulador")
     fig.tight_layout(); fig.savefig("resultados/t13_repeticion.png", dpi=130)
     print("Guardado resultados/t13_repeticion.png")
 

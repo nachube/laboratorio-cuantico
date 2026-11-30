@@ -131,3 +131,24 @@
   y detector = m_t ⊕ m_{t-2} (qlab/repeticion.py, tests/test_repeticion.py).
 - Cadenas: d3 = 1–4–2–5–3; d5 = 1–4–2–5–3–6–9–12–15. Corrida: experimentos/t13_correr.py
   (16 trabajos × 4096 shots, retomable), análisis: experimentos/t13_analizar.py.
+
+## 2026-11-30 (12:10) — T13: primeros resultados en Tuna-17 (16 trabajos × 4096 shots, sin reset)
+Datos: resultados/t13_trabajos.json; análisis: experimentos/t13_analizar.py (WIP).
+SÓLIDO (medido, sin modelo):
+- Asimetría fuerte |0⟩ vs |1⟩. Voto de mayoría de los datos (sin usar ancillas), error lógico:
+    d3 |0⟩: 0,32 / 0,15 / 0,27 / 0,29 %   d3 |1⟩: 1,9 / 5,0 / 14,1 / 48,5 %   (r = 1, 2, 4, 8)
+    d5 |0⟩: 0,02 / 0,02 / 0,00 / 0,05 %   d5 |1⟩: 1,5 / 2,8 /  7,4 / 24,4 %
+  → la relajación T1 (|1⟩→|0⟩) domina; |0⟩ queda casi protegido.
+- MÁS DISTANCIA AYUDA en el chip real: con |1⟩, d5 tiene la mitad de error que d3 a r=4 y r=8.
+- Tasa de detección: |0⟩ ≈ 10 % (d3) / 16 % (d5); |1⟩ ≈ 25–40 %.
+NO RESUELTO (diagnóstico pendiente — tarea para Fable):
+- Decodificar con las ancillas NO mejora al voto de mayoría en |1⟩ (a veces empeora): la
+  información de las ancillas engaña.
+- Ningún modelo reproduce |1⟩: (a) Pauli simétrico + T1 calibrado con las tasas de detección
+  sobreestima el error (22 % vs 2 % real a r=1); (b) el modelo de a pares ajustado a cada
+  experimento predice ~0 % de error con |1⟩ (sus detecciones son casi todas "temporales").
+  Hipótesis: muchas detecciones con |1⟩ vienen del lado de las ancillas (CZ con control en |1⟩,
+  lectura), y la pérdida de los datos ocurre de forma poco visible para las paridades
+  (p. ej. relajación de varios datos a la vez, o durante la lectura final de 800 ns).
+- Próximo: separar detectores tipo espacio (dato) y tipo tiempo (ancilla) por ronda; mirar la
+  lectura final de los datos sola; ver si conviene una mini-calibración T1/lectura por qubit.
