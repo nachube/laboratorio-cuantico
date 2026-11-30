@@ -30,3 +30,10 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 12:16 | claude | tuna-17 | 2048 | 1774729 | `circuitos/t13/calibracion_B.cq` (T13 calibración de medición repetida) |
 | 2026-11-30 12:17 | claude | tuna-17 | 2048 | 1774732 | `circuitos/t13/calibracion_C.cq` (T13 calibración de medición repetida) |
 | 2026-11-30 12:22 | claude | tuna-17 | 2048 | 1774740 | `circuitos/t13/calA_w50.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:25 | claude | tuna-17 | 2048 | 1774742 | `circuitos/t13/calC_w50.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:26 | claude | tuna-17 | 4096 | 1774744 | `circuitos/t13/rep_d3_r4_l0_w50.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:30 | claude | tuna-17 | 4096 | 1774746 | `circuitos/t13/rep_d3_r4_l1_w50.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:32 | claude | tuna-17 | 2048 | 1774748 | `circuitos/t13/calA_w250.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:34 | claude | tuna-17 | 2048 | 1774750 | `circuitos/t13/calC_w250.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:36 | claude | tuna-17 | 4096 | 1774752 | `circuitos/t13/rep_d3_r4_l0_w250.cq` (T13 prueba de espera tras medir) |
+| 2026-11-30 12:38 | claude | tuna-17 | 4096 | 1774754 | `circuitos/t13/rep_d3_r4_l1_w250.cq` (T13 prueba de espera tras medir) |

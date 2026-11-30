@@ -175,3 +175,31 @@ NO RESUELTO (diagnóstico pendiente — tarea para Fable):
   datos + ancillas, 32 estados en d3 y 512 en d5) con decaimiento asimétrico y lectura
   asimétrica; comparar contra mayoría y contra "sólo datos finales". Métrica = promedio de
   |0⟩ y |1⟩ (un decodificador que conoce la asimetría puede cambiar uno por otro).
+
+## 2026-11-30 (13:30) — T13 CERRADA: qué limita el código de repetición en Tuna-17
+Prueba de la espera (t13_espera.py, 8 trabajos):
+- CONFIRMADO: medir dos veces seguidas el mismo qubit corrompe la primera lectura; con 1 µs de
+  espera entre lecturas se arregla (q4, preparada en 0: 43 % de "1" falsos → 1 %).
+- REFUTADO: que eso causara la pérdida de los datos en |1⟩. Con espera el código EMPEORA
+  (d3, 4 rondas, |1⟩: error por mayoría 14 % → 29 % (1 µs) → 71 % (5 µs)) porque los datos
+  decaen mientras esperan. La fiabilidad de la ancilla apenas sube (65 → 69 → 72 %).
+- T1 medido de dos formas independientes: ancillas ≈ 27–30 µs (q12 ≈ 18 µs) más una pérdida de
+  3–8 % por cada medición; datos ≈ 25–33 µs. Un ciclo dura ≥ 1,1 µs (0,8 µs es la lectura).
+Causas reales del mal comportamiento con |1⟩ (medidas):
+  1. Decaimiento: ~4 %/ronda por T1 + ~3 %/ronda extra por dato en |1⟩.
+  2. El chequeo de paridad se equivoca según el estado: en la PRIMERA ronda, con los dos datos
+     en |1⟩, la ancilla lee "1" 20–22 % (q4) y 27–31 % (q5), contra 4–5 % y 8–11 % con datos en
+     |0⟩. Reproducible en 8 corridas independientes. Compatible con un error de fase de las
+     compuertas CZ que se suma cuando ambos datos están en |1⟩ (no verificado).
+  3. q2 (dato del medio, 2 CZ por ronda) es anómalo: en d5 se lee en 1 sólo ~55 % ya tras UNA
+     ronda (en d3: 85 %). q6 es mala ancilla (18–32 % de "1" falsos).
+Modelo físico (t13_modelo.py: T1 + lectura + 3 parámetros globales ajustados en d3 r=4):
+  reproduce d3 (también 1, 2, 8 rondas: error lógico dentro de ±5 puntos) pero NO d5 con |1⟩
+  a 4 y 8 rondas (predice 19 % y 53 %; el chip da 7 % y 24 %) ni las ancillas en |0⟩.
+  Veredicto: simulador ↔ chip coincide cualitativamente; cuantitativamente sólo en d3.
+Conclusión: con T1 ≈ 30 µs, lectura de 0,8 µs, sin reset rápido y chequeos de paridad con error
+dependiente del estado, Tuna-17 no está en el régimen donde repetir rondas de corrección
+protege un |1⟩ lógico. d5 mejora a d3 por redundancia, no por seguimiento de síndromes.
+Trampas del chip (para cualquier agente): `reset` = espera térmica de 200–500 µs; dejar ≥ 1 µs
+entre lecturas del mismo qubit; el emulador QX no devuelve bits intermedios; en los strings
+crudos el último carácter es b[0]; el compilador puede mover compuertas lo más tarde posible.

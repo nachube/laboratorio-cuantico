@@ -1,4 +1,4 @@
-﻿# Estado del proyecto
+# Estado del proyecto
 
 Objetivo: laboratorio virtual para emular chips cuánticos y responder preguntas del tipo
 "si mejoro X, ¿cuánto gano?". Tres niveles de simulación (ver `README.md`).
@@ -17,6 +17,6 @@ Objetivo: laboratorio virtual para emular chips cuánticos y responder preguntas
 | T09 | Calibrar actual_2026 contra datos publicados de Willow (Λ≈2,1) — usar el dataset público de Google (memoria d=3/5/7, 420 configuraciones) en vez de hardware | claude | hecho | `chips/willow_2024.yaml` (ruido ×1,93 de actual_2026; ε d5/d7 ±8 %); análisis en bitácora |
 | T12 | Quantum Inspire (QuTech, Tuna-17) como hardware real gratis | claude | hecho | `herramientas/qi_run.py`, D09; Bell en Tuna-17: 96,3 % |
 | T14 | Deltakit #435: control con respuesta conocida del DEM de a pares + brecha Willow | claude | hecho | comentario publicado 2026-11-30 (issuecomment-7278954495); seguir respuestas |
-| T13 | Experimento de corrección de errores chico (código de repetición) en Tuna-17 vs. nuestro simulador | claude | en curso | primer cruce simulador ↔ hardware real |
+| T13 | Experimento de corrección de errores chico (código de repetición) en Tuna-17 vs. nuestro simulador | claude | hecho | d5 mejor que d3 en el chip; límites: T1≈30 µs, lectura 0,8 µs, paridad con error dependiente del estado; modelo reproduce sólo d3 (bitácora 2026-11-30) |
 | T10 | Sistema de publicación (GitHub + Zenodo), venv Windows, intervalos 95 % | claude | hecho | `PUBLICAR.md`, `herramientas/publicar.py` |
 | T11 | Primer hallazgo publicable (candidato: T07+T09 → presupuesto de error calibrado) | — | libre | depende de T07 y T09 |
