@@ -118,3 +118,5 @@
   el chip y aun así falla menos.
 - Pendiente antes de afirmar nada: separar cuánto de la brecha es memoria temporal vs.
   errores de 3+ detectores (hiperaristas), y comparar con arXiv 2606.11496.
+
+- 2026-11-30 09:50: comentario publicado en Deltakit #435 con aprobación de I.J.R.: https://github.com/Deltakit/deltakit/issues/435#issuecomment-7278954495 (texto en resultados/comentario_deltakit_435.md). Revisar respuestas de LieBieS / mantenedores.
