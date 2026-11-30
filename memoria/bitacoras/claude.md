@@ -103,3 +103,18 @@
   duplicar el ruido nominal "estado del arte". No se puede atribuir a una sola causa (el
   circuito también es distinto: CNOT de Stim vs XZZX con CZ de Google).
 - Uso: .\lab.ps1 -m experimentos.comparar_chips ya lo incluye automáticamente.
+
+## 2026-11-30 (07:58) — T14: el sesgo del DEM de a pares era un error mío, corregido
+- Causa (diagnostico_pij2.py): cerrar la tasa de CADA detector con una arista de borde creaba
+  errores de un solo detector en el interior del código (físicamente imposibles); MWPM los
+  manda al borde y falla. Con bordes sólo donde el modelo de referencia los tiene:
+  control con verdad conocida d3 −2 %, d5 −3 %, d7 +6 % (antes +190 % en d7); sesgo del método
+  completo +1,3 % ± 1,8 % (d5), +3,1 % ± 1,9 % (d7). La conclusión "sesgo +24–50 %" de D10 era
+  de MI implementación, no del método de a pares en general.
+- Con el método corregido, Willow real (d5 y d7, rondas 10–70, PyMatching con el modelo
+  ajustado): el mejor modelo Pauli sin memoria de a pares explica 75 % (d5) y 78 % (d7) del
+  error lógico por ciclo; brecha 24,9 % ± 0,5 % y 21,9 % ± 1,0 % (menos ~2–3 % de sesgo del
+  método). Λ5/7 real 1,57 vs modelo 1,51. Nota: el modelo tiene ~2,5 % MÁS detecciones que
+  el chip y aun así falla menos.
+- Pendiente antes de afirmar nada: separar cuánto de la brecha es memoria temporal vs.
+  errores de 3+ detectores (hiperaristas), y comparar con arXiv 2606.11496.

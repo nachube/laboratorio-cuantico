@@ -29,7 +29,7 @@ import stim
 
 from qlab.willow import cargar, error_por_ciclo, listar
 
-RONDAS = [10, 30, 50, 70, 90, 110]
+RONDAS = [10, 30, 50, 70]
 N_BOOT = 300
 LOTE = 2000  # aristas por tanda al calcular <x_i x_j>
 
@@ -53,8 +53,15 @@ def aristas_referencia(dem: stim.DetectorErrorModel) -> dict:
     return {k: v[1] > v[0] for k, v in peso.items()}
 
 
-def ajustar_dem(det: np.ndarray, ref: dict) -> stim.DetectorErrorModel:
-    """DEM de a pares estimado de los datos, con las aristas de `ref`."""
+def ajustar_dem(det: np.ndarray, ref: dict, bordes_solo_ref: bool = True) -> stim.DetectorErrorModel:
+    """DEM de a pares estimado de los datos, con las aristas de `ref`.
+
+    bordes_solo_ref=True (corrección T14): sólo se agregan aristas de borde (1 detector) donde el
+    modelo de referencia las tiene. Con False se cierra la tasa de CADA detector con una arista
+    de borde, y eso crea errores de un solo detector en el interior del código, que ningún
+    error físico produce y que el decodificador empareja con un borde lejano: en d7 eso
+    triplicó la tasa de falla lógica del modelo (ver experimentos/diagnostico_pij2.py).
+    """
     n = det.shape[1]
     m = det.mean(axis=0, dtype=np.float64)
     pares = np.array([k for k in ref if len(k) == 2])
@@ -75,7 +82,7 @@ def ajustar_dem(det: np.ndarray, ref: dict) -> stim.DetectorErrorModel:
     lineas = [f"error({x:.8g}) D{i} D{j}" + (" L0" if ref[(i, j)] else "")
               for i, j, x in zip(I, J, p) if x > 1e-7]
     lineas += [f"error({x:.8g}) D{i}" + (" L0" if ref.get((i,), False) else "")
-               for i, x in enumerate(pb) if x > 1e-7]
+               for i, x in enumerate(pb) if x > 1e-7 and (not bordes_solo_ref or (i,) in ref)]
     lineas += [f"detector D{n - 1}", "logical_observable L0"]
     return stim.DetectorErrorModel("\n".join(lineas))
 
@@ -110,7 +117,7 @@ def ajustar(filas, rng=None) -> dict:
 
 
 def main():
-    insts = [i for i in listar() if i.rondas in RONDAS]
+    insts = [i for i in listar() if i.rondas in RONDAS and i.distancia >= 5]
     insts.sort(key=lambda i: (-i.distancia, i.parche, i.base, i.rondas))  # d7 primero
     filas = []
     for n, inst in enumerate(insts, 1):
