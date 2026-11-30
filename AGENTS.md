@@ -69,3 +69,18 @@ Seguir `PUBLICAR.md` al pie de la letra. Ningún agente publica sin la línea
 - Sólo para este proyecto científico: nada comercial ni laboral (condición de uso de QuTech).
 - Todo lo que se sube a QI queda abierto para QuTech: nunca subir datos privados.
 - Si `qi` pide login de nuevo, avisar a I.J.R. (la sesión es suya; no reintentar a ciegas).
+
+## 10. Consultar al otro motor (puente Codex-Claude)
+El puente vive FUERA de este repo, en la PC del operador, dentro de `%USERPROFILE%\Documents\ChatGPT\`
+(buscar ahí la carpeta que contiene `consulta_sin_mcp.py`; no escribir su ruta completa en este
+repo público: ver la regla de privacidad de §6). Leer su README.md: límites, uso de solo lectura,
+el agente que consulta conduce el intercambio.
+- Codex corre en modo solo lectura y en esta PC NO logra leer los archivos del repo: pegar en el
+  prompt el contenido que tiene que revisar (nota, script, tablas), no rutas.
+- Dejar en la bitácora qué propuso cada motor, qué se aceptó y por qué.
+- Si tenés las herramientas MCP `consulta_codex` / `consulta_claude`, usalas.
+- Si no las ves (p. ej. un chat de Claude en la nube que llega a la PC por el enlace de
+  escritorio), NO uses `codex exec` suelto: usá el mismo puente por línea de comandos, así queda
+  en su historial y respeta sus límites:
+  `python "<carpeta del puente>\consulta_sin_mcp.py" consult codex <prompt.md> --workspace <repo>`
+  y después `... result codex <id>` cada 10-30 s; para seguir la charla, `--conversacion <id>`.
