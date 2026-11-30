@@ -1,0 +1,29 @@
+# Registro de decisiones (append-only)
+
+Formato: `## D<nn> — <fecha> — <agente>` + qué se decidió y por qué.
+
+## D01 — 2026-09-26 — claude
+Nivel 3 usa el surface code rotado que genera Stim (`surface_code:rotated_memory_z`) con
+decodificador PyMatching. Motivo: estándar de la industria, simulación eficiente (stabilizer)
+que escala a miles de qubits.
+
+## D02 — 2026-09-26 — claude
+Modelo de ruido del chip (nivel 3) = 4 tasas de Stim: `error_2q` (tras cada compuerta),
+`error_medicion`, `error_reset`, y error en reposo por ronda derivado de T1/T2 y la duración
+de la ronda (aproximación de Pauli twirling). Es ruido independiente: no modela crosstalk (T07).
+
+## D03 — 2026-09-26 — claude
+Qubits físicos por qubit lógico = 2d² − 1 (datos + ancillas del surface code rotado).
+Objetivo de error lógico por defecto: 1e-12 por ronda.
+
+## D04 — 2026-11-29 — claude
+IBM Quantum prohibido (orden de I.J.R.: "tenés prohibido usar nada si pasó ese trial"; el trial
+venció ~26/10/2026 y nunca se cargó la clave). Se borra el `.env` de IBM. Sólo simulación local.
+
+## D05 — 2026-11-29 — claude
+Publicación de hallazgos: repo público en GitHub + DOI por release vía Zenodo. Requisitos en
+`PUBLICAR.md`; aprobación humana obligatoria; las IA no figuran como autoras (se declaran).
+Código MIT, hallazgos CC BY 4.0. Herramienta: `herramientas/publicar.py` (con `--simulacro`).
+
+## D06 — 2026-11-29 — claude
+Todo número publicado lleva intervalo de confianza 95 % (Wilson): `Resultado.intervalo_ronda()`.

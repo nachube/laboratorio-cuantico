@@ -1,0 +1,8 @@
+{
+  "title": "Laboratorio Cuántico Virtual",
+  "upload_type": "software",
+  "description": "Virtual lab to emulate quantum chips and quantify what limits fault-tolerant quantum computing. Each release archives one finding (see hallazgos/INDICE.md). AI-assisted research (Claude, Grok, ChatGPT/Codex); every finding is reviewed and approved by the human author. Code: MIT. Findings (text, data, figures): CC BY 4.0.",
+  "creators": [{"name": "I.J.R., I.J.R."}],
+  "license": "MIT",
+  "keywords": ["quantum error correction", "surface code", "stim", "pymatching", "simulation"]
+}

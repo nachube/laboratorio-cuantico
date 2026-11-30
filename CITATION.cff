@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Si usás este software o sus hallazgos, citalo así. / If you use this software or its findings, please cite it as below."
+title: "Laboratorio Cuántico Virtual"
+abstract: "Virtual lab to emulate quantum chips at several abstraction levels (pulse physics, noisy circuits, surface-code error correction) and quantify what limits fault-tolerant quantum computing. AI-assisted research (Claude, Grok, ChatGPT/Codex) with human review."
+authors:
+  - family-names: I.J.R.
+    given-names: I.J.R.
+license: MIT
+keywords: [quantum error correction, surface code, stim, pymatching, simulation]
