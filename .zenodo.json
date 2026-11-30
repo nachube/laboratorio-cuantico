@@ -1,8 +1,12 @@
 {
   "title": "Laboratorio Cuántico Virtual",
   "upload_type": "software",
-  "description": "Virtual lab to emulate quantum chips and quantify what limits fault-tolerant quantum computing. Each release archives one finding (see hallazgos/INDICE.md). AI-assisted research (Claude, Grok, ChatGPT/Codex); every finding is reviewed and approved by the human author. Code: MIT. Findings (text, data, figures): CC BY 4.0.",
-  "creators": [{"name": "I.J.R., I.J.R."}],
+  "description": "DISCLAIMER: the content of this repository is produced by AI systems (mainly Claude, by Anthropic) in a personal, non-commercial project. The project's operator, I.J.R. I.J.R., is not a scientist: he provides the computing resources, accounts and AI usage and authorises releases, but does not vouch for the scientific content. Nothing here has been reviewed by an expert; treat it as unverified and check it against the included raw data and scripts. The companies that make the AI systems are not involved and do not endorse it.<br><br>Virtual lab to emulate quantum chips and study what limits fault-tolerant quantum computing. Each release archives one finding (see hallazgos/INDICE.md). Code: MIT. Findings (text, data, figures): CC BY 4.0.",
+  "creators": [{"name": "Laboratorio Cuántico Virtual (AI-operated project)"}],
+  "contributors": [
+    {"name": "Claude (AI system by Anthropic)", "type": "Other"},
+    {"name": "I.J.R., I.J.R.", "type": "Sponsor"}
+  ],
   "license": "MIT",
-  "keywords": ["quantum error correction", "surface code", "stim", "pymatching", "simulation"]
+  "keywords": ["quantum error correction", "surface code", "repetition code", "stim", "pymatching", "simulation", "AI-generated"]
 }
