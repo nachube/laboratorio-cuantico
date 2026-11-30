@@ -14,6 +14,7 @@ Objetivo: laboratorio virtual para emular chips cuánticos y responder preguntas
 | T06 | Nivel 1: física de pulsos 1–2 qubits (QuTiP) | — | libre | |
 | T07 | Ruido con crosstalk / errores correlacionados en nivel 3 | — | libre | |
 | T08 | Paralelizar barridos con `sinter` | — | libre | |
-| T09 | Calibrar actual_2026 contra datos publicados de Willow (Λ≈2,1) | — | libre | |
+| T09 | Calibrar actual_2026 contra datos publicados de Willow (Λ≈2,1) — usar el dataset público de Google (memoria d=3/5/7, 420 configuraciones) en vez de hardware | — | libre | |
+| T12 | Evaluar Quantum Inspire (QuTech, Tuna-17) como hardware real gratis: confirmar que no pide tarjeta | — | libre | sólo si es 100 % gratis (D04) |
 | T10 | Sistema de publicación (GitHub + Zenodo), venv Windows, intervalos 95 % | claude | hecho | `PUBLICAR.md`, `herramientas/publicar.py` |
 | T11 | Primer hallazgo publicable (candidato: T07+T09 → presupuesto de error calibrado) | — | libre | depende de T07 y T09 |
