@@ -18,7 +18,7 @@ Cada hallazgo declara su **tipo**, con honestidad:
 3. **Re-ejecutado por un agente distinto** del que lo produjo, o al menos re-ejecutado desde
    cero, con resultados dentro del intervalo.
 4. **Limitaciones** escritas: qué no modela el simulador (p. ej. crosstalk, leakage).
-5. **Tests verdes**: `python -m pytest tests -q`.
+5. **Tests verdes**: `.\lab.ps1 -m pytest tests -q`.
 6. **Aprobación humana**: línea `Aprobado por: I.J.R. — AAAA-MM-DD` en el README del hallazgo.
    Ningún agente escribe esa línea: la escribe I.J.R. o la dicta explícitamente en el chat.
 7. **Declaración de IA**: qué agentes intervinieron y en qué. Las IA no figuran como autoras.
@@ -34,8 +34,8 @@ hallazgos/AAAA-MM-DD-slug/
 
 ## 4. Publicar
 ```powershell
-.\.venv\Scripts\python -m herramientas.publicar hallazgos\AAAA-MM-DD-slug --simulacro  # chequea todo
-.\.venv\Scripts\python -m herramientas.publicar hallazgos\AAAA-MM-DD-slug              # publica
+.\lab.ps1 -m herramientas.publicar hallazgos\AAAA-MM-DD-slug --simulacro  # chequea todo
+.\lab.ps1 -m herramientas.publicar hallazgos\AAAA-MM-DD-slug              # publica
 ```
 El script valida, busca secretos, commitea, sube a GitHub y crea un *release*; Zenodo archiva
 el release y asigna el DOI solo (integración GitHub ↔ Zenodo activada una vez por I.J.R.).

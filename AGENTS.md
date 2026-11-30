@@ -19,7 +19,7 @@ completo antes de tocar nada. I.J.R. (el humano) tiene la última palabra.
 - Tocar **solo** los archivos declarados en tu lock. Si necesitás otro, ampliá el lock primero.
 - Anotar avances en **tu propia bitácora**: `memoria/bitacoras/<agente>.md`
   (`claude.md`, `grok.md`, `chatgpt.md`). Nunca escribir en la bitácora de otro.
-- Correr los tests (`python -m pytest tests -q`) antes de dar algo por terminado.
+- Correr los tests (`.\lab.ps1 -m pytest tests -q`) antes de dar algo por terminado.
 
 ## 4. Al terminar
 1. Actualizar tu fila en `ESTADO.md` (estado `hecho` + una línea de resultado).
@@ -39,7 +39,8 @@ completo antes de tocar nada. I.J.R. (el humano) tiene la última palabra.
 
 ## 6. Convenciones técnicas
 - Python 3.10+, dependencias en `requirements.txt`. Código comentado en español.
-- En Windows usar el entorno del proyecto: `.\.venv\Scripts\python -m pytest tests -q`.
+- En Windows correr todo con `.\lab.ps1` (entorno propio fuera de Google Drive, se crea solo):
+  `.\lab.ps1 -m pytest tests -q`. No crear `.venv` dentro del proyecto.
 - Git: un commit por tarea terminada, mensaje `T<nn>: <qué>` + agente. Nunca `push --force`.
 - Parámetros físicos de un chip: siempre en `chips/*.yaml`, nunca hardcodeados.
 - Resultados (CSV, PNG) van a `resultados/`, con nombre `<experimento>_<chip>.<ext>`.

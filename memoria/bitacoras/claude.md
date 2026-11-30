@@ -8,3 +8,11 @@
   mejorado_2x Λ=5,9 → d=27, 1.457; mejorado_10x Λ≈30 → d=15, 449 (ajuste con sólo 2 puntos).
 - Ojo: Willow midió Λ≈2,1; nuestro modelo da 3,2 → es optimista (falta leakage, crosstalk). Ver T07/T09.
 - Nota Windows: los PNG salieron como hardlink en la carpeta montada; `cp`+`mv` lo resuelve.
+
+## 2026-11-29
+- T10: sistema de publicación (PUBLICAR.md, hallazgos/PLANTILLA.md, herramientas/publicar.py,
+  CITATION.cff, .zenodo.json, LICENSE), intervalos Wilson 95 %, 9 tests OK en Windows.
+- Entorno Python movido fuera de Google Drive (`%USERPROFILE%\.venvs\laboratorio-cuantico`),
+  se usa con `.\lab.ps1`. Git inicializado (rama main). GitHub CLI instalado con winget.
+- Borré el `.env` de IBM (estaba vacío; IBM prohibido, ver D04).
+- Pendiente de I.J.R.: login de GitHub (`gh auth login`) y activar el repo en Zenodo.

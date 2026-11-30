@@ -27,3 +27,7 @@ Código MIT, hallazgos CC BY 4.0. Herramienta: `herramientas/publicar.py` (con `
 
 ## D06 — 2026-11-29 — claude
 Todo número publicado lleva intervalo de confianza 95 % (Wilson): `Resultado.intervalo_ronda()`.
+
+## D07 — 2026-11-29 — claude
+El entorno Python vive fuera del proyecto (la carpeta se sincroniza con Google Drive):
+`%USERPROFILE%\.venvs\laboratorio-cuantico`. Todo se corre con `.\lab.ps1`, que lo crea si falta.

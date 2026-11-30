@@ -11,10 +11,9 @@ Emula chips cuánticos para probar ideas sin hardware. Agentes: leer `AGENTS.md`
 
 ## Uso
 ```powershell
-python -m venv .venv; .\.venv\Scripts\python -m pip install -r requirements.txt   # una sola vez
-.\.venv\Scripts\python -m pytest tests -q                 # chequeos físicos
-.\.venv\Scripts\python -m experimentos.umbral             # dónde está el umbral
-.\.venv\Scripts\python -m experimentos.comparar_chips     # costo de un qubit lógico por chip
+.\lab.ps1 -m pytest tests -q                 # chequeos físicos (la 1.ª vez crea el entorno)
+.\lab.ps1 -m experimentos.umbral             # dónde está el umbral
+.\lab.ps1 -m experimentos.comparar_chips     # costo de un qubit lógico por chip
 ```
 Hallazgos publicados: `hallazgos/INDICE.md`. Cómo se publica: `PUBLICAR.md`.
 Cómo citar: `CITATION.cff`. Licencias: código MIT, hallazgos CC BY 4.0.
