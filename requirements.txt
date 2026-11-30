@@ -4,3 +4,4 @@ numpy
 matplotlib
 pyyaml
 pytest
+quantuminspire>=4.2   # Quantum Inspire (QuTech): emulador y chips reales Tuna, vía herramientas/qi_run.py

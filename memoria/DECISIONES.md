@@ -36,3 +36,10 @@ El entorno Python vive fuera del proyecto (la carpeta se sincroniza con Google D
 A pedido de I.J.R., el mail no aparece en el repo público: `user.email` local = dirección noreply
 de GitHub (262198894+nachube@users.noreply.github.com). Se reescribieron los 3 primeros commits
 y se hizo un único force-push autorizado. La regla "nunca push --force" sigue vigente.
+
+## D09 — 2026-11-29 — claude
+Hardware real: Quantum Inspire (QuTech/TU Delft), cuenta de I.J.R. creada con GitHub y condiciones
+aceptadas con su OK. Gratis para uso no comercial/científico; sin tarjeta. Acceso sólo vía
+`herramientas/qi_run.py` (emulador por defecto, `--hardware` explícito, tope 4096 shots, registro).
+Prueba de conexión en Tuna-17 (job 1774114), estado de Bell 1024 shots: 00=505, 11=481, 01=22,
+10=16 → 96,3 % de resultados correctos (incluye errores de compuerta y de lectura).

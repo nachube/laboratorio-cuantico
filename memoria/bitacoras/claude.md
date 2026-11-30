@@ -18,3 +18,7 @@
 - GitHub conectado (usuario nachube). Repo público: https://github.com/nachube/laboratorio-cuantico
 - Zenodo activado para nachube/laboratorio-cuantico (cuenta Zenodo vía GitHub). Cada release → DOI.
   Ojo: si el login de Zenodo con GitHub da "Permission required", entrar por zenodo.org/login/.
+- T12: Quantum Inspire listo (SDK 4.2, `qi login` hecho, sesión en %USERPROFILE%\.quantuminspire).
+  Backends: QX emulador (id 1), Tuna-5 (4), Ry (5), Tuna-9 (6), Tuna-17 (7). Bell en Tuna-17 OK.
+- `lab.ps1` ahora fuerza UTF-8 (PYTHONUTF8=1): sin eso fallaba al imprimir ✓/→ redirigido.
+- Sacudí la duda de IBM: cuenta trial vencida, prohibida (D04). Otro repositorio del operador pasado a privado.

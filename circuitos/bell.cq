@@ -1,0 +1,8 @@
+// Estado de Bell: prueba mínima de conexión. Ideal: 50 % "00" y 50 % "11".
+// En hardware real aparecen "01"/"10" por errores de compuerta y lectura.
+version 3.0
+qubit[2] q
+bit[2] b
+H q[0]
+CNOT q[0], q[1]
+b = measure q
