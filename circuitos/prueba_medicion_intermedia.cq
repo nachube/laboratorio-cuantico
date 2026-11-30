@@ -1,0 +1,11 @@
+// Prueba de formato: medición a mitad del circuito + reset, y lectura de datos crudos.
+// Esperado (sin ruido): b[0]=1 siempre (X antes de medir), luego reset → b[1]=0, y b[2]=1.
+version 3.0
+qubit[2] q
+bit[3] b
+X q[0]
+b[0] = measure q[0]
+reset q[0]
+b[1] = measure q[0]
+X q[1]
+b[2] = measure q[1]

@@ -120,3 +120,14 @@
   errores de 3+ detectores (hiperaristas), y comparar con arXiv 2606.11496.
 
 - 2026-11-30 09:50: comentario publicado en Deltakit #435 con aprobación de I.J.R.: https://github.com/Deltakit/deltakit/issues/435#issuecomment-7278954495 (texto en resultados/comentario_deltakit_435.md). Revisar respuestas de LieBieS / mantenedores.
+
+## 2026-11-30 (10:20) — T13: código de repetición en Tuna-17
+- Tuna-17 SÍ devuelve mediciones intermedias por shot (con --store-raw-data). Orden de los
+  strings: el ÚLTIMO carácter es b[0] (verificado con circuitos/prueba_orden_bits.cq, 94 %
+  "001"). El emulador QX NO sirve para esto: devuelve sólo el estado final de cada qubit.
+- TRAMPA: `reset` en Tuna es una espera térmica de 200–500 µs; los datos se relajan mientras
+  tanto (con |1⟩ el 60 % de los shots terminó leyendo 00000). Primera tanda (2 trabajos +1)
+  descartada: resultados/t13_trabajos_con_reset_DESCARTADO.json. Solución: ancillas SIN reset
+  y detector = m_t ⊕ m_{t-2} (qlab/repeticion.py, tests/test_repeticion.py).
+- Cadenas: d3 = 1–4–2–5–3; d5 = 1–4–2–5–3–6–9–12–15. Corrida: experimentos/t13_correr.py
+  (16 trabajos × 4096 shots, retomable), análisis: experimentos/t13_analizar.py.
