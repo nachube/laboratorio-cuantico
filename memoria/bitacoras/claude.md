@@ -226,3 +226,15 @@ crudos el último carácter es b[0]; el compilador puede mover compuertas lo má
 - experimentos/umbral.py migrado: ahora 4 distancias (hasta d=9) × 12 valores de p, 500 errores
   por punto, en 44 s. El cruce de curvas sigue en ~1,0–1,1 %.
 - Tests: tests/test_paralelo.py (paralelo coincide con secuencial). 20/20.
+
+## 2026-11-30 (14:00) — T11: borrador de la nota técnica de Tuna-17
+- Carpeta hallazgos/2026-11-30-tuna17-codigo-repeticion: README (inglés, resumen en español),
+  analisis.py autosuficiente (numpy + matplotlib), 30 trabajos crudos, circuitos, 5 tablas,
+  4 figuras. Armado con herramientas/armar_hallazgo_tuna17.py. Re-ejecución del análisis:
+  idéntica. `publicar --simulacro` falla SÓLO por la aprobación (correcto).
+- La carpeta NO está commiteada ni subida: el repo es público y la nota lleva a I.J.R. como
+  autor; se sube recién cuando él apruebe (entonces: línea de aprobación + publicar.py).
+- Trabajo previo revisado: base de conocimiento de Quantum Inspire; repo gororoba-quantum (ya
+  documenta registro completo en Tuna-17 vs QX, problemas de q6, deriva); Lomas 2026 (Tuna-9).
+- Corrección a lo anotado antes: con `reset` los datos en |1⟩ se leen en 1 sólo 1,0–2,6 % de
+  las veces (relajación total), no "60 %".
