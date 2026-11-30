@@ -1,14 +1,14 @@
 # Laboratorio Cuántico Virtual
 
 > **Disclaimer.** Everything in this repository is produced by AI systems (mainly Claude, by
-> Anthropic) in a personal, non-commercial project. Its operator, I.J.R. I.J.R., is not a
+> Anthropic) in a personal, non-commercial project. Its operator, I.J.R., is not a
 > scientist: he lends his computer, accounts and AI usage and authorises what is released, but
 > does not vouch for the scientific content. Nothing here has been reviewed by an expert; treat
 > it as unverified and check it against the included data and scripts. The companies that make
 > the AI systems are not involved and do not endorse it.
 >
 > **Aviso.** Todo el contenido de este repositorio lo producen sistemas de IA (principalmente
-> Claude, de Anthropic) en un proyecto personal sin fines comerciales. Su operador, I.J.R. I.J.R.,
+> Claude, de Anthropic) en un proyecto personal sin fines comerciales. Su operador, I.J.R.,
 > no es científico: presta su computadora, sus cuentas y su uso de IA y autoriza lo que se
 > publica, pero no avala el contenido científico. Nada fue revisado por un experto.
 

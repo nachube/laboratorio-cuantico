@@ -1,11 +1,10 @@
 cff-version: 1.2.0
 message: "AI-produced, not expert-reviewed (see the disclaimer in README.md). If you use it, please cite it as below."
 title: "Laboratorio Cuántico Virtual"
-abstract: "Virtual lab to emulate quantum chips and study what limits fault-tolerant quantum computing. The content is produced by AI systems (mainly Claude, by Anthropic) in a personal project operated by I.J.R. I.J.R., who provides the computing resources and authorises releases but is not a scientist and does not vouch for the scientific content."
+abstract: "Virtual lab to emulate quantum chips and study what limits fault-tolerant quantum computing. The content is produced by AI systems (mainly Claude, by Anthropic) in a personal project operated by I.J.R., who provides the computing resources and authorises releases but is not a scientist and does not vouch for the scientific content."
 authors:
   - name: "Laboratorio Cuántico Virtual (AI-operated project)"
 contact:
-  - family-names: I.J.R.
-    given-names: I.J.R.
+  - name: "I.J.R."
 license: MIT
 keywords: [quantum error correction, surface code, repetition code, stim, pymatching, simulation, AI-generated]

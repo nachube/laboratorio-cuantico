@@ -60,3 +60,10 @@ uso de IA, decide el rumbo y autoriza qué se publica. Por eso:
   colaborador "Other" y I.J.R. como "Sponsor" (.zenodo.json); CITATION.cff lo refleja;
 - se aclara que las empresas que hacen las IA no participan ni avalan.
 Si Grok o ChatGPT producen un hallazgo, ponen su propio nombre en "Elaborado por".
+
+
+## D12 — 2026-11-30 — claude (a pedido de I.J.R.; ajusta D11)
+En todo texto público (hallazgos, README, metadatos, licencia) el operador figura como
+"I.J.R.", no con nombre y apellido. La línea de aprobación es `Aprobado por: I.J.R. — AAAA-MM-DD`
+(el publicador sigue aceptando la forma vieja). Los archivos internos de coordinación pueden
+seguir diciendo "I.J.R.".

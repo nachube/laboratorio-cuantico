@@ -20,7 +20,7 @@ SECCIONES = ["Resumen", "Abstract (EN)", "Pregunta", "Método", "Resultados", "L
              "Trabajo previo", "Cómo reproducir", "Declaración de uso de IA"]
 TIPOS = {"reproducción", "nota técnica", "resultado nuevo"}
 # Sólo I.J.R. completa esta línea (ver PUBLICAR.md §2.6)
-APROBACION = re.compile(r"Aprobado por:\**\s*I.J.R.\s*[—–-]\s*\d{4}-\d{2}-\d{2}")
+APROBACION = re.compile(r"Aprobado por:\**\s*(?:I\.J\.R\.|I.J.R.)\s*[—–-]\s*\d{4}-\d{2}-\d{2}")
 SECRETOS = re.compile(r"(ghp_|github_pat_|sk-[A-Za-z0-9]{10}|xai-|AKIA[0-9A-Z]{12}|"
                       r"(token|api[_-]?key|password|secret)\s*[=:]\s*\S{8,})", re.I)
 
