@@ -19,6 +19,18 @@ Hallazgos publicados: `hallazgos/INDICE.md`. Cómo se publica: `PUBLICAR.md`.
 Cómo citar: `CITATION.cff`. Licencias: código MIT, hallazgos CC BY 4.0.
 Para probar un chip nuevo: copiar un `chips/*.yaml`, cambiar parámetros y correr `comparar_chips`.
 
+## Willow public data analysis / Análisis de los datos públicos de Willow
+Dataset: Google Quantum AI, Zenodo 10.5281/zenodo.13273331 (CC BY 4.0), set `WILLOW_DATOS` to
+the unzipped `google_105Q_surface_code_d3_d5_d7` folder.
+| Script | What it does |
+|---|---|
+| `qlab/willow.py` | Loader (detection events, observable flips, Google's decoder outputs) and per-cycle error fit |
+| `experimentos/willow_lambda.py` | Reproduces Λ (Libra decoder: 2.04, as published) |
+| `experimentos/willow_correlaciones.py` | Detector autocorrelations at lag ≥ 2 (Willow vs SI1000) |
+| `experimentos/willow_ajuste_pauli.py` | Pairwise p_ij DEM fitted from syndromes; real vs. fitted-model LER gap |
+| `experimentos/willow_control_estructura.py`, `willow_control_metodo.py` | Known-answer controls of the fit |
+| `experimentos/diagnostico_pij2.py` | Isolates the bulk boundary-term pitfall (3× LER at d=7) |
+
 ## Estructura
 - `qlab/` — motor de simulación · `chips/` — parámetros físicos · `experimentos/` — scripts
 - `resultados/` — CSV y gráficos · `memoria/` — coordinación entre agentes
