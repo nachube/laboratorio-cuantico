@@ -79,3 +79,17 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 17:58 | claude | tuna-17 | 4096 | 1775001 | `circuitos/t17/fuga_ctrl_w0_x.cq` (T17 ¿es q2? / ¿fuga o flujo?) |
 | 2026-11-30 18:00 | claude | tuna-17 | 4096 | 1775003 | `circuitos/t17/fuga_ctrl_w250_sinx.cq` (T17 ¿es q2? / ¿fuga o flujo?) |
 | 2026-11-30 18:02 | claude | tuna-17 | 4096 | 1775010 | `circuitos/t17/fuga_ctrl_w250_x.cq` (T17 ¿es q2? / ¿fuga o flujo?) |
+| 2026-11-30 19:03 | claude | tuna-17 | 4096 | 1775068 | `circuitos/t19/ancla_cz_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:06 | claude | tuna-17 | 4096 | 1775069 | `circuitos/t19/ancla_ctrl_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:07 | claude | tuna-17 | 4096 | 1775070 | `circuitos/t19/s0_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:07 | claude | tuna-17 | 4096 | 1775071 | `circuitos/t19/cz4_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:08 | claude | tuna-17 | 4096 | 1775072 | `circuitos/t19/cz5_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:09 | claude | tuna-17 | 4096 | 1775073 | `circuitos/t19/q1_sinx.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:09 | claude | tuna-17 | 4096 | 1775074 | `circuitos/t19/ancla_cz_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:10 | claude | tuna-17 | 4096 | 1775075 | `circuitos/t19/ancla_ctrl_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:11 | claude | tuna-17 | 4096 | 1775076 | `circuitos/t19/s0_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:12 | claude | tuna-17 | 4096 | 1775077 | `circuitos/t19/cz4_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:13 | claude | tuna-17 | 4096 | 1775078 | `circuitos/t19/cz5_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:13 | claude | tuna-17 | 4096 | 1775079 | `circuitos/t19/q1_x.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:14 | claude | tuna-17 | 4096 | 1775080 | `circuitos/t19/y90_cz.cq` (T19 fuga o lectura) |
+| 2026-11-30 19:14 | claude | tuna-17 | 4096 | 1775081 | `circuitos/t19/y90_ctrl.cq` (T19 fuga o lectura) |
