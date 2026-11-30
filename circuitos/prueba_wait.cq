@@ -1,0 +1,8 @@
+// Prueba de sintaxis de la instrucción wait (en ciclos de 20 ns) entre dos mediciones.
+version 3.0
+qubit[17] q
+bit[2] b
+X q[4]
+b[0] = measure q[4]
+wait(50) q[4]
+b[1] = measure q[4]

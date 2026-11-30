@@ -152,3 +152,26 @@ NO RESUELTO (diagnóstico pendiente — tarea para Fable):
   (p. ej. relajación de varios datos a la vez, o durante la lectura final de 800 ns).
 - Próximo: separar detectores tipo espacio (dato) y tipo tiempo (ancilla) por ronda; mirar la
   lectura final de los datos sola; ver si conviene una mini-calibración T1/lectura por qubit.
+
+## 2026-11-30 (12:35) — T13 diagnóstico de |1⟩ (Fable)
+- t13_diagnostico.py: el supuesto "sin reset la ancilla arrastra lo medido" se cumple mejor que
+  "se reinicia sola", pero la ancilla predice la paridad final de los datos sólo ~65 % de las
+  veces con |1⟩ (azar = 50 %). La información de síndrome es mala; por eso decodificar no ayuda.
+- t13_calibracion.py (3 trabajos, 4 lecturas seguidas de q4,q5,q6,q12 sin compuertas):
+  las lecturas 1–3 salen MAL y la 4.ª (la última, sin nada después) sale bien:
+    preparadas en 0 → leen "1": q4 43/40/41 % → 1 %;  q5 45/44/45 % → 5 %;  q6 37/35/38 % → 13 %;
+    q12 4/4/5 % → 1 % (q12 anda bien siempre).
+    preparadas en 1 → leen "1": q4 78/78/76 → 87 %;  q5 10/14/17 → 75 % (!);  q6 98/94/89 → 81 %.
+  Los datos (q1,q2,q3,q9,q15) medidos una sola vez al final: error 1–4 % (q9 ~9 %).
+  OJO: el compilador puede haber corrido las X de los datos lo más tarde posible, así que esto
+  NO mide la caída de los datos esperando (no sirve para T1).
+- HIPÓTESIS en prueba (t13_espera.py, 8 trabajos corriendo): tras un pulso de lectura el
+  resonador tarda en vaciarse y lo que se haga enseguida sobre ese qubit sale corrompido
+  (otra lectura, o las compuertas H/CZ de la ronda siguiente → explicaría también que los datos
+  en |1⟩ "caigan": un CZ mal sintonizado sólo daña cuando el dato está en |1⟩). Si es así, una
+  espera (wait) de 1–5 µs después de cada medición intermedia debe arreglar lecturas y código.
+  Pista externa: un repo de terceros menciona "post-readout frequency tail" en Tuna-17.
+- Idea para después (si el síndrome mejora): decodificador exacto por HMM (estado oculto =
+  datos + ancillas, 32 estados en d3 y 512 en d5) con decaimiento asimétrico y lectura
+  asimétrica; comparar contra mayoría y contra "sólo datos finales". Métrica = promedio de
+  |0⟩ y |1⟩ (un decodificador que conoce la asimetría puede cambiar uno por otro).

@@ -44,8 +44,12 @@ def n_bits(d: int, rondas: int) -> int:
     return rondas * (d - 1) + d
 
 
-def circuito_cq(d: int, rondas: int, logico: int) -> str:
-    """cQASM 3.0 para Tuna-17. Bits: ronda t, ancilla k → b[t·(d-1)+k]; datos al final."""
+def circuito_cq(d: int, rondas: int, logico: int, espera: int = 0) -> str:
+    """cQASM 3.0 para Tuna-17. Bits: ronda t, ancilla k → b[t·(d-1)+k]; datos al final.
+
+    espera: ciclos de 20 ns que las ancillas esperan después de cada medición intermedia, para
+    dejar que el resonador de lectura se vacíe antes de volver a operar sobre ellas.
+    """
     datos, anc = CADENAS[d]
     lin = ["version 3.0", "qubit[17] q", f"bit[{n_bits(d, rondas)}] b"]
     if logico:
@@ -55,6 +59,8 @@ def circuito_cq(d: int, rondas: int, logico: int) -> str:
             lin += [f"H q[{a}]", f"CZ q[{datos[k]}], q[{a}]", f"CZ q[{datos[k + 1]}], q[{a}]",
                     f"H q[{a}]"]
         lin += [f"b[{t * (d - 1) + k}] = measure q[{a}]" for k, a in enumerate(anc)]
+        if espera and t < rondas - 1:
+            lin += [f"wait({espera}) q[{a}]" for a in anc]
     base = rondas * (d - 1)
     lin += [f"b[{base + i}] = measure q[{q}]" for i, q in enumerate(datos)]
     return "\n".join(lin) + "\n"

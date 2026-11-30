@@ -26,3 +26,7 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 11:00 | claude | tuna-17 | 4096 | 1774688 | `circuitos/t13/d5_r4_l1.cq` (T13 código de repetición) |
 | 2026-11-30 11:03 | claude | tuna-17 | 4096 | 1774694 | `circuitos/t13/d5_r8_l0.cq` (T13 código de repetición) |
 | 2026-11-30 11:07 | claude | tuna-17 | 4096 | 1774696 | `circuitos/t13/d5_r8_l1.cq` (T13 código de repetición) |
+| 2026-11-30 12:14 | claude | tuna-17 | 2048 | 1774727 | `circuitos/t13/calibracion_A.cq` (T13 calibración de medición repetida) |
+| 2026-11-30 12:16 | claude | tuna-17 | 2048 | 1774729 | `circuitos/t13/calibracion_B.cq` (T13 calibración de medición repetida) |
+| 2026-11-30 12:17 | claude | tuna-17 | 2048 | 1774732 | `circuitos/t13/calibracion_C.cq` (T13 calibración de medición repetida) |
+| 2026-11-30 12:22 | claude | tuna-17 | 2048 | 1774740 | `circuitos/t13/calA_w50.cq` (T13 prueba de espera tras medir) |
