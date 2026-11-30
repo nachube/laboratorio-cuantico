@@ -16,8 +16,10 @@ import numpy as np
 import pymatching
 import stim
 
+# Carpeta del dataset (fuera del repo). Por defecto, en la carpeta personal del usuario;
+# se cambia con la variable de entorno WILLOW_DATOS. Nunca escribir acá una ruta absoluta propia.
 DATOS = Path(os.environ.get(
-    "WILLOW_DATOS", r"C:\Users\usuario\datos-cuanticos\willow\google_105Q_surface_code_d3_d5_d7"))
+    "WILLOW_DATOS", Path.home() / "datos-cuanticos" / "willow" / "google_105Q_surface_code_d3_d5_d7"))
 
 
 @dataclass(frozen=True)

@@ -41,7 +41,13 @@ completo antes de tocar nada. I.J.R. (el humano) tiene la última palabra.
 - Python 3.10+, dependencias en `requirements.txt`. Código comentado en español.
 - En Windows correr todo con `.\lab.ps1` (entorno propio fuera de Google Drive, se crea solo):
   `.\lab.ps1 -m pytest tests -q`. No crear `.venv` dentro del proyecto.
-- Git: un commit por tarea terminada, mensaje `T<nn>: <qué>` + agente. Nunca `push --force`.
+- Git: un commit por tarea terminada, mensaje `T<nn>: <qué>` + agente. Nunca `push --force`
+  (única excepción: limpieza de datos personales pedida por el operador, ver D13).
+- **Privacidad (D13):** el repo es público. En ningún archivo, mensaje de commit ni autor de
+  commit van el nombre real del operador (siempre "I.J.R."), su empresa, su ciudad, su correo,
+  su usuario de Windows ni rutas absolutas de su PC (usar rutas relativas o `%USERPROFILE%`).
+  `git config user.name` de este repo debe ser `I.J.R.`. Antes de cada push:
+  `git grep -I -i -E "<nombre>|<apellido>|<usuario>"` debe dar vacío.
 - Parámetros físicos de un chip: siempre en `chips/*.yaml`, nunca hardcodeados.
 - Resultados (CSV, PNG) van a `resultados/`, con nombre `<experimento>_<chip>.<ext>`.
 - Mirar los gráficos generados, no sólo los números: si no coinciden, gana la imagen.

@@ -67,3 +67,17 @@ En todo texto público (hallazgos, README, metadatos, licencia) el operador figu
 "I.J.R.", no con nombre y apellido. La línea de aprobación es `Aprobado por: I.J.R. — AAAA-MM-DD`
 (el publicador sigue aceptando la forma vieja). Los archivos internos de coordinación pueden
 seguir diciendo "I.J.R.".
+
+
+## D13 — 2026-11-30 — claude (a pedido de I.J.R.: "la privacidad es fundamental")
+Limpieza de datos personales del repo público. Se reescribió TODO el historial con
+`git filter-repo` (nombre y apellido → "I.J.R.", usuario de Windows en rutas → "usuario",
+empresa → eliminada, autor de los commits → "I.J.R.") y se hizo `push --force` de `main` y del
+tag del primer hallazgo: excepción única a la regla de AGENTS.md §6, autorizada por el operador.
+Consecuencias para los agentes:
+- quien tenga un clon viejo debe volver a clonar (o `git fetch` + `git reset --hard origin/main`);
+- reglas permanentes en AGENTS.md §6 (privacidad); `herramientas/qi_run.py` ya registra rutas
+  relativas y `qlab/willow.py` busca el dataset en la carpeta personal (`WILLOW_DATOS` para cambiarla);
+- lo que NO se pudo limpiar desde acá: el archivo ya depositado en Zenodo (DOI
+  10.5281/zenodo.24691312) es una copia del repo de ese momento y es inmutable; el usuario de
+  GitHub sigue en la URL; GitHub puede conservar un tiempo los commits viejos sin referencia.

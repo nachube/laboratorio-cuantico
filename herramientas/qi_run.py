@@ -75,6 +75,9 @@ def correr(archivo: Path, hardware: str | None = None, shots: int = 1024, agente
     args = ["run", "--file", str(archivo), "--backend-type-id", str(backend_id),
             "--num-shots", str(shots)] + (["--store-raw-data"] if crudo else [])
     job = re.search(r"job id: (\d+)", qi(*args)).group(1)
+    # Privacidad (D13): en registros y resultados va la ruta RELATIVA al proyecto, nunca la de la PC
+    archivo = Path(archivo).resolve()
+    archivo = archivo.relative_to(RAIZ) if archivo.is_relative_to(RAIZ) else Path(archivo.name)
     destino = hardware or "qx-emulador"
     print(f"→ job {job} enviado a {destino} ({shots} shots)")
 
