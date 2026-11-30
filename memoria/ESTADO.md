@@ -12,7 +12,7 @@ Objetivo: laboratorio virtual para emular chips cuánticos y responder preguntas
 | T04 | Comparar chips: qubits físicos por qubit lógico | claude | hecho | `experimentos/comparar_chips.py` |
 | T05 | Nivel 2: circuitos con ruido realista (Qiskit Aer) | — | libre | |
 | T06 | Nivel 1: física de pulsos 1–2 qubits (QuTiP) | — | libre | |
-| T07 | Ruido con crosstalk / errores correlacionados en nivel 3 | — | libre | |
+| T07 | Ruido con crosstalk / errores correlacionados en nivel 3 | claude | hecho | qlab/nivel3_correlado.py: crosstalk 0,1 % duplica qubits/lógico, 0,3 % ×7; episodios TLS ~sin efecto |
 | T08 | Paralelizar barridos con `sinter` | — | libre | |
 | T09 | Calibrar actual_2026 contra datos publicados de Willow (Λ≈2,1) — usar el dataset público de Google (memoria d=3/5/7, 420 configuraciones) en vez de hardware | claude | hecho | `chips/willow_2024.yaml` (ruido ×1,93 de actual_2026; ε d5/d7 ±8 %); análisis en bitácora |
 | T12 | Quantum Inspire (QuTech, Tuna-17) como hardware real gratis | claude | hecho | `herramientas/qi_run.py`, D09; Bell en Tuna-17: 96,3 % |

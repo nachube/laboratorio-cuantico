@@ -203,3 +203,16 @@ protege un |1⟩ lógico. d5 mejora a d3 por redundancia, no por seguimiento de 
 Trampas del chip (para cualquier agente): `reset` = espera térmica de 200–500 µs; dejar ≥ 1 µs
 entre lecturas del mismo qubit; el emulador QX no devuelve bits intermedios; en los strings
 crudos el último carácter es b[0]; el compilador puede mover compuertas lo más tarde posible.
+
+## 2026-11-30 (13:25) — T07 CERRADA: errores correlacionados no modelados (qlab/nivel3_correlado.py)
+- Chip willow_2024, PyMatching con modelo NOMINAL, d=3/5/7, rondas=3d, 200.000 shots:
+    base ................ Λ5/7 1,48 → ~15.000 qubits por lógico para 1e-9/ciclo
+    crosstalk 0,1 %/par . Λ5/7 1,31 → ~30.000 (×2)
+    crosstalk 0,3 %/par . Λ5/7 1,16 → ~110.000 (×7)
+    TLS 0,5 % de shots .. Λ5/7 1,45 (igual a base dentro del error)
+    TLS 5 % de shots .... Λ5/7 1,46 (igual a base)
+- Lectura: un crosstalk de 1/6 del error de compuerta duplica el costo; episodios TLS tipo
+  Willow casi no importan aunque afecten al 5 % de los shots (coincide con T09: sacarlos no
+  movía Λ). La extrapolación a d≈90–230 es indicativa (asume Λ constante).
+- Tests: tests/test_correlado.py (19/19 en total).
+- Deltakit #435: sin respuesta todavía (2026-11-30 13:15).
