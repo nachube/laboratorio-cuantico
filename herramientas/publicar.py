@@ -48,8 +48,11 @@ def validar(carpeta: Path) -> tuple[str, str]:
     faltan = [s for s in SECCIONES if not re.search(rf"^## {re.escape(s)}\s*$", texto, re.M)]
     if faltan:
         fallar(f"faltan secciones: {', '.join(faltan)}")
-    if "<Título" in texto or "**Fecha:** AAAA" in texto or "3–5 líneas" in texto:
+    if "<Título" in texto or "**Fecha:** AAAA" in texto or "3–5 líneas" in texto or "<agente" in texto:
         fallar("quedaron campos de la plantilla sin completar")
+    # D11: atribución honesta y disclaimer obligatorio arriba de todo
+    if "**Elaborado por:**" not in texto or "**Disclaimer" not in texto.split("## Resumen")[0]:
+        fallar("falta 'Elaborado por' o el disclaimer obligatorio antes del Resumen (PUBLICAR.md §2.7)")
     tipo = re.search(r"\*\*Tipo:\*\*\s*(.+)", texto)
     if not tipo or tipo.group(1).strip() not in TIPOS:
         fallar(f"el tipo debe ser uno de: {', '.join(sorted(TIPOS))}")

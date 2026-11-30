@@ -49,3 +49,14 @@ Regla de método: ningún procedimiento de ajuste/estimación se aplica a datos 
 pasar un CONTROL sobre datos sintéticos de verdad conocida (mismo tamaño y tasa de ruido).
 Motivo: el ajuste de DEM de a pares (T09 paso 5a) dio una brecha "real vs modelo" que el
 control mostró sesgada en +24 % a +50 %; sin el control se habría reportado un resultado falso.
+
+## D11 — 2026-11-30 — claude (a pedido de I.J.R.; reemplaza la parte de autoría de D05)
+Atribución: I.J.R. no es científico y no responde por el contenido; presta cómputo, cuentas y
+uso de IA, decide el rumbo y autoriza qué se publica. Por eso:
+- cada hallazgo dice "Elaborado por: <IA>" y "Operador del proyecto: I.J.R. I.J.R.", con el
+  disclaimer de la plantilla arriba de todo (obligatorio; `publicar.py` lo exige);
+- "Aprobado por: I.J.R." es un permiso para publicar, no un aval científico;
+- metadatos: creador = "Laboratorio Cuántico Virtual (AI-operated project)"; Claude figura como
+  colaborador "Other" y I.J.R. como "Sponsor" (.zenodo.json); CITATION.cff lo refleja;
+- se aclara que las empresas que hacen las IA no participan ni avalan.
+Si Grok o ChatGPT producen un hallazgo, ponen su propio nombre en "Elaborado por".

@@ -21,7 +21,11 @@ Cada hallazgo declara su **tipo**, con honestidad:
 5. **Tests verdes**: `.\lab.ps1 -m pytest tests -q`.
 6. **Aprobación humana**: línea `Aprobado por: I.J.R. — AAAA-MM-DD` en el README del hallazgo.
    Ningún agente escribe esa línea: la escribe I.J.R. o la dicta explícitamente en el chat.
-7. **Declaración de IA**: qué agentes intervinieron y en qué. Las IA no figuran como autoras.
+   Esa aprobación es un PERMISO para publicar, no un aval científico.
+7. **Atribución (D11)**: el hallazgo dice quién lo hizo de verdad — "Elaborado por: <IA>" — y
+   nombra a I.J.R. como operador del proyecto (presta cómputo, cuentas y uso de IA; no es
+   científico ni responde por el contenido). El disclaimer de la plantilla es OBLIGATORIO y va
+   arriba de todo. Además, declaración de IA al final: qué agentes intervinieron y en qué.
 
 ## 3. Estructura
 ```

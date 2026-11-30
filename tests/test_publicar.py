@@ -21,7 +21,10 @@ def completo(aprobado: bool) -> str:
     t = (PLANTILLA.replace("<Título corto y concreto>", "Prueba")
          .replace("**Tipo:** reproducción | nota técnica | resultado nuevo", "**Tipo:** reproducción")
          .replace("**Fecha:** AAAA-MM-DD", "**Fecha:** 2026-12-01")
-         .replace("3–5 líneas", "Resumen real"))
+         .replace("3–5 líneas", "Resumen real")
+         .replace('<agente(s) de IA que hicieron el trabajo, p. ej. "Claude, an AI assistant made by Anthropic">',
+                  "Claude, an AI assistant made by Anthropic")
+         .replace("<agente>", "Claude"))
     if aprobado:
         t = t.replace("_(pendiente — sólo lo completa I.J.R.)_", "I.J.R. — 2026-12-01")
     return t
