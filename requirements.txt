@@ -6,3 +6,6 @@ pyyaml
 pytest
 quantuminspire>=4.2   # Quantum Inspire (QuTech): emulador y chips reales Tuna, vía herramientas/qi_run.py
 sinter>=1.14          # T08: simulaciones en paralelo (qlab/paralelo.py)
+qiskit>=2.0           # T05: nivel 2
+qiskit-aer>=0.17      # T05: nivel 2 (simulador con ruido)
+qutip>=5.0            # T06: nivel 1 (física de pulsos)

@@ -1,0 +1,12 @@
+# Tuna-17 (QuTech, Quantum Inspire) tal como lo medimos el 2026-11-30
+# (hallazgos/2026-11-30-tuna17-codigo-repeticion). Valores efectivos y aproximados:
+#   T1_us: estimado en la nota (26-30 µs en q4-q6; q12 ≈ 17 µs).
+#   error_medicion: orden de las lecturas falsas medidas (1-4 % en |0⟩, más en |1⟩).
+#   error_2q y T2_us: NO medidos; supuestos razonables para un transmón de este tipo.
+nombre: tuna17_2026-11-30
+error_2q: 0.02           # supuesto (CZ ~98 %)
+error_medicion: 0.03     # medido, orden de magnitud
+error_reset: 0.0         # no se usa reset (ver la nota, trampa 1.1)
+T1_us: 28                # medido (efectivo)
+T2_us: 20                # supuesto
+tiempo_idle_us: 0.8      # lectura de 800 ns por ronda

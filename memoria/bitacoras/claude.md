@@ -240,3 +240,8 @@ crudos el último carácter es b[0]; el compilador puede mover compuertas lo má
   las veces (relajación total), no "60 %".
 
 - 2026-11-30 14:10: T11 publicada con aprobación explícita de I.J.R. en el chat (D11 y D12 aplicadas: elaborado por Claude, operador I.J.R., disclaimer). Release: https://github.com/nachube/laboratorio-cuantico/releases/tag/hallazgo-2026-11-30-tuna17-codigo-repeticion. Falta confirmar el DOI de Zenodo (a los 5 min todavía no aparecía en la búsqueda) y anotarlo en hallazgos/INDICE.md. Sigue T05/T06.
+
+- 2026-11-30 15:00: T05 y T06 hechas (Opus).
+  - Nivel 2 (Aer): mismo circuito y numeración de bits que el chip; con ruido de Pauli coincide con Stim bit a bit (test). Contra Tuna-17 (chips/tuna17_2026-11-30.yaml, T1 28 µs): T1 explica la forma de la caída de |1⟩, pero ningún T1 único ajusta d3 y d5 a la vez (d3 r8 real 48,5 %: sim 22,6 % con T1 28 y 35 % con T1 17; d5 r8 real 24,4 %: sim 19 % / 33 %). Con CZ despolarizante de 2 % el error de |0⟩ simulado (3,6 % d3 r8) es 10× el real (0,3 %): el error del chip es casi todo relajación, no despolarización. Coincide con lo de la nota (sección 3: error de paridad dependiente del estado, no modelado).
+  - Nivel 1 (QuTiP): transmón de 3 niveles, α −300 MHz, pulso gaussiano calibrado (amplitud, desintonía, β). Óptimo ≈ 8 ns: error 1,9e-4 (tipo Tuna-17) y 4,7e-5 (actual_2026). DRAG importa sólo < 10 ns; por encima manda la decoherencia. El supuesto error_1q = error_2q/10 del nivel 2 queda del lado conservador.
+  - Pendiente para quien siga: CZ de 2 qubits y crosstalk en el nivel 1; ajustar error_2q y T1 del chip tuna17 contra los datos (hoy son supuestos).
