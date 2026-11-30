@@ -94,3 +94,12 @@
   como resultado nuevo; como mucho "reproducción" si a I.J.R. le interesa estrenar el circuito.
 - PENDIENTE del objetivo original de T09: dejar un chip calibrado (chips/willow_*.yaml) para
   nuestro simulador de nivel 3. Es mecánico (escalar ruido hasta igualar detección y Λ).
+
+## 2026-11-30 (07:45) — T09 CERRADA: chip calibrado
+- chips/willow_2024.yaml = actual_2026 × 1,926 (experimentos/calibrar_willow.py). Con nuestro
+  simulador + PyMatching: d3 0,996 %, d5 0,664 %, d7 0,454 % vs Willow (PyMatching+SI1000)
+  1,042 / 0,674 / 0,422 %. Λ5/7 1,46 vs 1,60: un único factor no reproduce la pendiente.
+- Lectura: para igualar el error lógico real con un modelo Pauli sin memoria hay que casi
+  duplicar el ruido nominal "estado del arte". No se puede atribuir a una sola causa (el
+  circuito también es distinto: CNOT de Stim vs XZZX con CZ de Google).
+- Uso: .\lab.ps1 -m experimentos.comparar_chips ya lo incluye automáticamente.
