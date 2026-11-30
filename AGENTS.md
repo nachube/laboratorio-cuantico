@@ -54,6 +54,7 @@ Seguir `PUBLICAR.md` al pie de la letra. Ningún agente publica sin la línea
 - **Nada que cueste plata.** Prohibido usar IBM Quantum o cualquier hardware/servicio pago.
   El trial de IBM venció (oct 2026): no usar su API, no reactivar, no "Upgrade".
 - No crear cuentas, no aceptar términos, no ingresar tarjetas ni contraseñas en nombre de I.J.R..
+- No guardar claves en archivos versionados (`.env` está en `.gitignore`).
 
 ## 9. Hardware real: Quantum Inspire (QuTech, TU Delft) — gratis, no comercial
 - Única vía permitida: `.\lab.ps1 -m herramientas.qi_run <circuito.cq> [--hardware tuna-17] --agente <vos>`.
@@ -62,4 +63,3 @@ Seguir `PUBLICAR.md` al pie de la letra. Ningún agente publica sin la línea
 - Sólo para este proyecto científico: nada comercial ni laboral (condición de uso de QuTech).
 - Todo lo que se sube a QI queda abierto para QuTech: nunca subir datos privados.
 - Si `qi` pide login de nuevo, avisar a I.J.R. (la sesión es suya; no reintentar a ciegas).
-- No guardar claves en archivos versionados (`.env` está en `.gitignore`).

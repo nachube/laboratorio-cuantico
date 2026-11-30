@@ -21,4 +21,4 @@
 - T12: Quantum Inspire listo (SDK 4.2, `qi login` hecho, sesión en %USERPROFILE%\.quantuminspire).
   Backends: QX emulador (id 1), Tuna-5 (4), Ry (5), Tuna-9 (6), Tuna-17 (7). Bell en Tuna-17 OK.
 - `lab.ps1` ahora fuerza UTF-8 (PYTHONUTF8=1): sin eso fallaba al imprimir ✓/→ redirigido.
-- Sacudí la duda de IBM: cuenta trial vencida, prohibida (D04). Otro repositorio del operador pasado a privado.
+- IBM descartado: cuenta trial vencida, prohibida (D04). Otro repositorio del operador pasado a privado.
