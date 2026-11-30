@@ -16,4 +16,5 @@
   se usa con `.\lab.ps1`. Git inicializado (rama main). GitHub CLI instalado con winget.
 - Borré el `.env` de IBM (estaba vacío; IBM prohibido, ver D04).
 - GitHub conectado (usuario nachube). Repo público: https://github.com/nachube/laboratorio-cuantico
-- Pendiente de I.J.R.: activar el repo en Zenodo (https://zenodo.org/account/settings/github/).
+- Zenodo activado para nachube/laboratorio-cuantico (cuenta Zenodo vía GitHub). Cada release → DOI.
+  Ojo: si el login de Zenodo con GitHub da "Permission required", entrar por zenodo.org/login/.
