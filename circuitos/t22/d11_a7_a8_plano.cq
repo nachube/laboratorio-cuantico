@@ -1,0 +1,15 @@
+version 3.0
+qubit[17] q
+bit[3] b
+X q[11]
+barrier q[11, 7, 8]
+H q[7]
+CZ q[11], q[7]
+H q[7]
+H q[8]
+CZ q[11], q[8]
+H q[8]
+barrier q[11, 7, 8]
+b[0] = measure q[7]
+b[1] = measure q[8]
+b[2] = measure q[11]
