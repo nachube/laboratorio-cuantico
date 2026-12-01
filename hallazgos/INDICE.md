@@ -4,4 +4,4 @@ Lo actualiza `herramientas/publicar.py` al publicar. Formato: fecha · tipo · t
 
 - 2026-11-30 · nota técnica · Running a repetition code on Quantum Inspire's Tuna-17: practical pitfalls and measured performance · `2026-11-30-tuna17-codigo-repeticion/` · DOI 10.5281/zenodo.24691312 RETIRADO el 2026-11-30 (el archivo contenía datos personales); la nota completa está en el archivo del DOI [10.5281/zenodo.24697555](https://doi.org/10.5281/zenodo.24697555)
 - 2026-11-30 · nota técnica · State-dependent parity-check errors on Tuna-17 traced to one data qubit (follow-up and correction) · `2026-11-30-tuna17-q2-error-de-paridad/` · DOI [10.5281/zenodo.24697555](https://doi.org/10.5281/zenodo.24697555)
-- 2026-11-30 · nota técnica · A barrier between parity checks removes most of the state-dependent check error on Tuna-17 (second follow-up and correction) · `2026-11-30-tuna17-barrera-entre-chequeos/`
+- 2026-11-30 · nota técnica · A barrier between parity checks removes most of the state-dependent check error on Tuna-17 (second follow-up and correction) · `2026-11-30-tuna17-barrera-entre-chequeos/` · DOI [10.5281/zenodo.24703125](https://doi.org/10.5281/zenodo.24703125)

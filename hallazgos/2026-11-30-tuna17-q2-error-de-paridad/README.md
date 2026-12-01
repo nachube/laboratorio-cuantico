@@ -16,6 +16,9 @@
 > and scripts included here. Anthropic is not involved in this project and does not endorse it.
 > Corrections are welcome as issues at https://github.com/nachube/laboratorio-cuantico.
 
+> **Correction (2026-11-30).** The leakage figure ("13–16 % of shots") and the conclusion that q2
+> is defective by itself are withdrawn: see `../2026-11-30-tuna17-barrera-entre-chequeos/` (DOI 10.5281/zenodo.24703125).
+>
 > **Note added after publication (2026-11-30).** The Zenodo archive of the earlier note (DOI 10.5281/zenodo.24691312) was
 > withdrawn because of a personal-data issue unrelated to its scientific content. The earlier note is
 > unchanged and is included in this archive, in `../2026-11-30-tuna17-codigo-repeticion/`.
