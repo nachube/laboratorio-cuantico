@@ -292,3 +292,4 @@ crudos el último carácter es b[0]; el compilador puede mover compuertas lo má
   - Falla de un chequeo sin barrera en todo el chip: 4,7 %-26,0 %.
   - Recomendación práctica: barrera sólo entre los chequeos de q4 y q5 sobre q2; no ponerla en todos lados.
   - Nota 4 redactada (mapa + decodificación de T20) y enviada a Codex por el puente (trabajo c53cbfb5). Falta: aplicar su revisión, aprobación de I.J.R., y T21 (aviso a QuTech, requiere aprobación del texto).
+- 2026-12-01 00:25: nota 4 publicada con aprobación de I.J.R.: release hallazgo-2026-12-01-tuna17-mapa-de-barreras, DOI 10.5281/zenodo.24704878 (revisada antes por Codex: pidió aclarar que «una sola terna» vale para el umbral elegido, tratar como exploratorias las 11 ternas donde la barrera empeora, y agregar comparaciones múltiples e intervalos pareados a las limitaciones; aplicado). T21: el operador NO aprobó enviar el mensaje a QuTech; queda en pausa, no insistir. Control de privacidad previo: limpio.
