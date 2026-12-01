@@ -40,6 +40,17 @@ def una_cz(dato: int, anc: int) -> list[str]:
     return [f"H q[{anc}]", f"CZ q[{dato}], q[{anc}]", f"H q[{anc}]"]
 
 
+def repeticion(rondas: int, logico: int, barrera: bool) -> str:
+    """Código de repetición d=3 (datos q1,q2,q3; ancillas q4,q5; sin reset), con o sin una barrera
+    entre los dos chequeos de paridad de cada ronda. Bits: 2t+k = ancilla k en la ronda t; datos al final."""
+    lin = ["version 3.0", "qubit[17] q", f"bit[{rondas * 2 + 3}] b"] + ([f"X q[{q}]" for q in (1, 2, 3)] if logico else [])
+    for t in range(rondas):
+        lin += RONDA[:4] + ([B] if barrera else []) + RONDA[4:]
+        lin += [f"b[{t * 2}] = measure q[4]", f"b[{t * 2 + 1}] = measure q[5]"]
+    lin += [f"b[{rondas * 2 + i}] = measure q[{q}]" for i, q in enumerate((1, 2, 3))]
+    return "\n".join(lin) + "\n"
+
+
 def plan() -> dict[str, str]:
     p = {}
     for nombre, x in (("sinx", None), ("x", "X")):  # intercalado: cada par sin X / con X queda contiguo
@@ -49,6 +60,24 @@ def plan() -> dict[str, str]:
         p[f"cz4_{nombre}"] = circuito([2], una_cz(2, 4), x)
         p[f"cz5_{nombre}"] = circuito([2], una_cz(2, 5), x)
         p[f"q1_{nombre}"] = circuito([1], una_cz(1, 4), x, sobre=1)
+    # Segunda tanda (tras ver que ninguna CZ de q2 sola reproduce el efecto): ¿q2 sufre como
+    # ESPECTADOR de las CZ de sus vecinos (q1-q4, q3-q5), o por encadenar sus dos CZ propias?
+    for nombre, x in (("sinx", None), ("x", "X")):
+        p[f"ancla2_cz_{nombre}"] = circuito([2], RONDA, x)                    # anclas de ESTA tanda
+        p[f"ancla2_ctrl_{nombre}"] = circuito([2], ["wait(9) q[2]"], x)       # (dos horas después)
+        p[f"esp4_{nombre}"] = circuito([2], una_cz(1, 4), x)                  # sólo CZ(q1,q4); q2 mira
+        p[f"esp5_{nombre}"] = circuito([2], una_cz(3, 5), x)                  # sólo CZ(q3,q5); q2 mira
+        p[f"propias_{nombre}"] = circuito([2], una_cz(2, 4) + una_cz(2, 5), x)  # las dos CZ de q2, sin vecinos
+    # Tercera tanda: el efecto exige las DOS CZ de q2 seguidas. ¿Depende de que una ancilla siga
+    # en superposición (sin su H final) mientras q2 hace la otra CZ? Una barrera entre los dos
+    # chequeos obliga a terminar el primero antes de empezar el segundo.
+    for nombre, x in (("sinx", None), ("x", "X")):
+        p[f"propiasb_{nombre}"] = circuito([2], una_cz(2, 4) + [B] + una_cz(2, 5), x)
+        p[f"rondab_{nombre}"] = circuito([2], RONDA[:4] + [B] + RONDA[4:], x)
+    # Cuarta tanda: la barrera quita el efecto. ¿Mejora el código de repetición? (intercalado)
+    for r, l in ((1, 1), (4, 1), (8, 1), (4, 0)):
+        p[f"rep_plano_r{r}_l{l}"] = repeticion(r, l, False)
+        p[f"rep_barrera_r{r}_l{l}"] = repeticion(r, l, True)
     p["y90_cz"] = circuito([2], RONDA, "Y90")
     p["y90_ctrl"] = circuito([2], ["wait(9) q[2]"], "Y90")
     return p
