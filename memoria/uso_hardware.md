@@ -216,3 +216,24 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-11-30 23:49 | claude | tuna-17 | 2048 | 1775295 | `circuitos/t22/d15_a12_a16_barrera.cq` (T22 mapa de barreras) |
 | 2026-11-30 23:50 | claude | tuna-17 | 2048 | 1775296 | `circuitos/t22/d16_a14_a15_plano.cq` (T22 mapa de barreras) |
 | 2026-11-30 23:50 | claude | tuna-17 | 2048 | 1775297 | `circuitos/t22/d16_a14_a15_barrera.cq` (T22 mapa de barreras) |
+| 2026-12-04 00:29 | claude | tuna-17 | 4096 | 1791136 | `circuitos/t23/ancla_ctrl_sinx.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:31 | claude | tuna-17 | 4096 | 1791167 | `circuitos/t23/ancla_cz_sinx.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:32 | claude | tuna-17 | 4096 | 1791195 | `circuitos/t23/propias_sinx.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:34 | claude | tuna-17 | 4096 | 1791229 | `circuitos/t23/propiasb_sinx.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:36 | claude | tuna-17 | 4096 | 1791260 | `circuitos/t23/ancla_ctrl_x.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:37 | claude | tuna-17 | 4096 | 1791291 | `circuitos/t23/ancla_cz_x.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:38 | claude | tuna-17 | 4096 | 1791322 | `circuitos/t23/propias_x.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:40 | claude | tuna-17 | 4096 | 1791353 | `circuitos/t23/propiasb_x.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:42 | claude | tuna-17 | 4096 | 1791389 | `circuitos/t23/medio_b24.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:43 | claude | tuna-17 | 4096 | 1791420 | `circuitos/t23/medio_b25.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:44 | claude | tuna-17 | 4096 | 1791451 | `circuitos/t23/medio_w1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:46 | claude | tuna-17 | 4096 | 1791482 | `circuitos/t23/medio_w3.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:48 | claude | tuna-17 | 4096 | 1791513 | `circuitos/t23/medio_w10.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:49 | claude | tuna-17 | 4096 | 1791544 | `circuitos/t23/rep5_plano_r1_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:50 | claude | tuna-17 | 4096 | 1791575 | `circuitos/t23/rep5_barrera_r1_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:52 | claude | tuna-17 | 4096 | 1791602 | `circuitos/t23/rep5_plano_r4_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:54 | claude | tuna-17 | 4096 | 1791633 | `circuitos/t23/rep5_barrera_r4_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:56 | claude | tuna-17 | 4096 | 1791664 | `circuitos/t23/rep5_plano_r8_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:57 | claude | tuna-17 | 4096 | 1791695 | `circuitos/t23/rep5_barrera_r8_l1.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 00:59 | claude | tuna-17 | 4096 | 1791726 | `circuitos/t23/rep5_plano_r4_l0.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 01:04 | claude | tuna-17 | 4096 | 1791752 | `circuitos/t23/rep5_barrera_r4_l0.cq` (T23 persistencia, barrera parcial, d5) |
