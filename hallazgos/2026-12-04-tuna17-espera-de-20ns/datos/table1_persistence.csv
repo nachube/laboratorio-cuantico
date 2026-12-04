@@ -1,0 +1,4 @@
+circuit,S_minus_control,ci95,q4_fails,q5_fails
+"full round, q2 = 1",0.1111,0.0231,0.2346,0.3225
+"CZ(q2,q4) then CZ(q2,q5)",0.1143,0.0218,0.2019,0.2646
+"CZ(q2,q4), barrier, CZ(q2,q5)",0.0303,0.0194,0.0933,0.1594

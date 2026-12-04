@@ -1,0 +1,1 @@
+.\lab.ps1 hallazgos\2026-12-04-tuna17-espera-de-20ns\analisis.py
