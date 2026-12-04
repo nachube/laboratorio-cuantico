@@ -237,3 +237,23 @@ Lo completa `herramientas/qi_run.py` automáticamente. No editar a mano salvo pa
 | 2026-12-04 00:57 | claude | tuna-17 | 4096 | 1791695 | `circuitos/t23/rep5_barrera_r8_l1.cq` (T23 persistencia, barrera parcial, d5) |
 | 2026-12-04 00:59 | claude | tuna-17 | 4096 | 1791726 | `circuitos/t23/rep5_plano_r4_l0.cq` (T23 persistencia, barrera parcial, d5) |
 | 2026-12-04 01:04 | claude | tuna-17 | 4096 | 1791752 | `circuitos/t23/rep5_barrera_r4_l0.cq` (T23 persistencia, barrera parcial, d5) |
+| 2026-12-04 01:17 | claude | tuna-17 | 4096 | 1792017 | `circuitos/t24/rep5_plano_r1_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:18 | claude | tuna-17 | 4096 | 1792045 | `circuitos/t24/rep5_w2_r1_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:20 | claude | tuna-17 | 4096 | 1792076 | `circuitos/t24/rep5_wtodos_r1_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:22 | claude | tuna-17 | 4096 | 1792107 | `circuitos/t24/rep5_btodos_r1_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:23 | claude | tuna-17 | 4096 | 1792138 | `circuitos/t24/rep5_plano_r8_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:25 | claude | tuna-17 | 4096 | 1792169 | `circuitos/t24/rep5_w2_r8_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:26 | claude | tuna-17 | 4096 | 1792200 | `circuitos/t24/rep5_wtodos_r8_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:28 | claude | tuna-17 | 4096 | 1792233 | `circuitos/t24/rep5_btodos_r8_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:30 | claude | tuna-17 | 4096 | 1792272 | `circuitos/t24/rep5_wtodos_r4_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:31 | claude | tuna-17 | 4096 | 1792300 | `circuitos/t24/rep5_btodos_r4_l1.cq` (T24 d5: separar las CZ de cada dato) |
+| 2026-12-04 01:39 | claude | tuna-17 | 4096 | 1792383 | `circuitos/t25/rep5_plano_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:40 | claude | tuna-17 | 4096 | 1792411 | `circuitos/t25/rep5_plano_bmed_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:42 | claude | tuna-17 | 4096 | 1792447 | `circuitos/t25/rep5_w2_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:44 | claude | tuna-17 | 4096 | 1792478 | `circuitos/t25/rep5_w2_bmed_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:45 | claude | tuna-17 | 4096 | 1792514 | `circuitos/t25/rep5_plano_l0.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:47 | claude | tuna-17 | 4096 | 1792545 | `circuitos/t25/rep5_plano_bmed_l0.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:54 | claude | tuna-17 | 4096 | 1792684 | `circuitos/t25/rep5_plano2_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:55 | claude | tuna-17 | 4096 | 1792715 | `circuitos/t25/rep5_plano_sep_l1.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:57 | claude | tuna-17 | 4096 | 1792751 | `circuitos/t25/rep5_plano2_l0.cq` (T25 d5: barrera antes de medir) |
+| 2026-12-04 01:59 | claude | tuna-17 | 4096 | 1792782 | `circuitos/t25/rep5_plano_sep_l0.cq` (T25 d5: barrera antes de medir) |
